@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>California — 11,046 Equal-Population Districts (2024 &amp; 2020 Pres)</title>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/pmtiles@3.2.0/dist/pmtiles.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0d1117; color: #e6edf3; overflow: hidden; }
+  #map { position: absolute; inset: 0; }
+  .panel {
+    position: absolute; top: 12px; left: 12px; width: 325px; max-height: calc(100vh - 24px);
+    overflow-y: auto; background: rgba(13, 17, 23, 0.92); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 14px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.45); z-index: 10; font-size: 13px;
+  }
+  .panel h1 { font-size: 16px; font-weight: 700; margin-bottom: 2px; color: #fff; }
+  .subtitle { font-size: 11.5px; color: #8b949e; margin-bottom: 10px; }
+  .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+  .stat-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 7px; padding: 7px 8px; }
+  .stat-label { font-size: 10.5px; color: #8b949e; text-transform: uppercase; letter-spacing: 0.4px; }
+  .stat-val { font-size: 13px; font-weight: 700; margin-top: 2px; }
+  .dem { color: #58a6ff; }
+  .rep { color: #ff6b6b; }
+  .muted { color: #6e7681; }
+  .section-title { font-size: 11px; font-weight: 600; color: #8b949e; text-transform: uppercase; letter-spacing: 0.5px; margin: 10px 0 5px; }
+  .mode-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .btn {
+    background: rgba(255,255,255,0.07); color: #e6edf3; border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px; padding: 6px 8px; font-size: 12px; cursor: pointer; text-align: center;
+    transition: all 0.15s;
+  }
+  .btn:hover { background: rgba(255,255,255,0.14); }
+  .btn.active { background: #1f6feb; border-color: #388bfd; color: #fff; font-weight: 600; }
+  .btn.full { grid-column: span 2; }
+  .jump-btns { display: flex; flex-wrap: wrap; gap: 4px; }
+  .jump-btns .btn { padding: 4px 7px; font-size: 11.5px; flex: 1 0 auto; }
+  .search-row { display: flex; gap: 5px; }
+  .search-row input {
+    flex: 1; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 6px; padding: 6px 8px; color: #fff; font-size: 12.5px; outline: none;
+  }
+  .search-row input:focus { border-color: #388bfd; }
+  .slider-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: #8b949e; margin-top: 6px; }
+  .slider-row input { flex: 1; }
+  .legend { margin-top: 8px; }
+  .legend-bar { height: 10px; border-radius: 5px; margin: 4px 0 3px; }
+  .legend-labels { display: flex; justify-content: space-between; font-size: 10.5px; color: #8b949e; }
+  .inspector {
+    margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.12);
+    display: none;
+  }
+  .inspector.visible { display: block; }
+  .insp-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+  .insp-title { font-size: 15px; font-weight: 700; color: #fff; }
+  .insp-county { font-size: 12px; color: #8b949e; }
+  .insp-row { display: flex; justify-content: space-between; padding: 3px 0; font-size: 12px; }
+  .bar-track { height: 8px; background: #21262d; border-radius: 4px; overflow: hidden; display: flex; margin: 4px 0 6px; }
+  .bar-dem { background: #2f81f7; height: 100%; }
+  .bar-rep { background: #f85149; height: 100%; }
+  .tooltip {
+    position: absolute; pointer-events: none; z-index: 20; display: none;
+    background: rgba(13, 17, 23, 0.94); border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 7px; padding: 7px 10px; font-size: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.45);
+    min-width: 180px;
+  }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="tooltip" class="tooltip"></div>
+
+<div class="panel">
+  <h1>California 11,046 Districts</h1>
+  <div class="subtitle">~3,579 pop/district &bull; 2020 Census &bull; 2024 &amp; 2020 Pres</div>
+
+  <div class="summary-grid">
+    <div class="stat-card">
+      <div class="stat-label">2024 Pres Seats</div>
+      <div class="stat-val" id="sum-2024"><span class="dem">8,477 D</span> &ndash; <span class="rep">2,550 R</span></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">2020 Pres Seats</div>
+      <div class="stat-val" id="sum-2020"><span class="dem">9,175 D</span> &ndash; <span class="rep">1,858 R</span></div>
+    </div>
+  </div>
+
+  <div class="section-title">Color Layer</div>
+  <div class="mode-btns" id="mode-btns">
+    <button class="btn active" data-mode="margin_2024">2024 Margin</button>
+    <button class="btn" data-mode="margin_2020">2020 Margin</button>
+    <button class="btn" data-mode="swing_20_24">20&rarr;24 Swing</button>
+    <button class="btn" data-mode="pop_dev_pct">Pop Deviation</button>
+    <button class="btn full" data-mode="color_idx">District Pastel Colors</button>
+  </div>
+
+  <div class="legend" id="legend">
+    <div class="legend-bar" id="legend-bar"></div>
+    <div class="legend-labels" id="legend-labels"></div>
+  </div>
+
+  <div class="slider-row">
+    <span>Fill Opacity</span>
+    <input type="range" id="opacity-slider" min="0.2" max="1" step="0.05" value="0.82" />
+  </div>
+  <div class="slider-row">
+    <span>Border Width</span>
+    <input type="range" id="border-slider" min="0.4" max="3.0" step="0.1" value="1.0" />
+  </div>
+  <div class="slider-row" style="justify-content:space-between;margin-top:5px">
+    <span>Border Color</span>
+    <div id="border-btns" style="display:flex;gap:4px">
+      <button class="btn active" data-bcolor="rgba(0, 0, 0, 0.95)" style="padding:3px 8px;font-size:11px">Black</button>
+      <button class="btn" data-bcolor="rgba(255, 255, 255, 0.85)" style="padding:3px 8px;font-size:11px">White</button>
+      <button class="btn" data-bcolor="rgba(0, 0, 0, 0.0)" style="padding:3px 8px;font-size:11px">Off</button>
+    </div>
+  </div>
+
+  <div class="section-title">Find District (1 &ndash; 11,046)</div>
+  <div class="search-row">
+    <input type="number" id="dist-input" min="1" max="11046" placeholder="District # (e.g. 5000)" />
+    <button class="btn" id="dist-go">Go</button>
+  </div>
+
+  <div class="section-title">Quick Jump</div>
+  <div class="jump-btns">
+    <button class="btn" data-jump="-119.5,37.2,5.6">Statewide</button>
+    <button class="btn" data-jump="-118.25,34.05,10.5">Los Angeles</button>
+    <button class="btn" data-jump="-122.25,37.75,10.3">SF Bay</button>
+    <button class="btn" data-jump="-117.16,32.78,10.6">San Diego</button>
+    <button class="btn" data-jump="-121.49,38.58,10.8">Sacramento</button>
+    <button class="btn" data-jump="-119.78,36.74,10.5">Fresno</button>
+  </div>
+
+  <div class="inspector" id="inspector">
+    <div class="insp-header">
+      <div class="insp-title" id="insp-title">District #</div>
+      <div class="insp-county" id="insp-county"></div>
+    </div>
+    <div class="insp-row"><span>2020 Population</span><strong id="insp-pop"></strong></div>
+    <div class="insp-row"><span>2024 Pres Margin</span><strong id="insp-m24"></strong></div>
+    <div class="bar-track"><div class="bar-dem" id="bar24-d"></div><div class="bar-rep" id="bar24-r"></div></div>
+    <div class="insp-row" style="font-size:11px;color:#8b949e"><span id="insp-v24-d"></span><span id="insp-v24-r"></span></div>
+    <div class="insp-row" style="margin-top:4px"><span>2020 Pres Margin</span><strong id="insp-m20"></strong></div>
+    <div class="bar-track"><div class="bar-dem" id="bar20-d"></div><div class="bar-rep" id="bar20-r"></div></div>
+    <div class="insp-row" style="font-size:11px;color:#8b949e"><span id="insp-v20-d"></span><span id="insp-v20-r"></span></div>
+    <div class="insp-row" style="margin-top:4px"><span>2020 &rarr; 2024 Swing</span><strong id="insp-swing"></strong></div>
+  </div>
+</div>
+
+<script>
+const protocol = new pmtiles.Protocol();
+maplibregl.addProtocol("pmtiles", protocol.tile);
+
+const PMTILES_URL = new URL("ca_11046_districts.pmtiles", window.location.href).href;
+let centroids = null;
+fetch("district_centroids.json").then(r => r.json()).then(d => { centroids = d; }).catch(() => {});
+fetch("summary.json").then(r => r.json()).then(s => {
+  document.getElementById("sum-2024").innerHTML =
+    '<span class="dem">' + s.seats_2024.dem.toLocaleString() + ' D</span> &ndash; <span class="rep">' + s.seats_2024.rep.toLocaleString() + ' R</span>';
+  document.getElementById("sum-2020").innerHTML =
+    '<span class="dem">' + s.seats_2020.dem.toLocaleString() + ' D</span> &ndash; <span class="rep">' + s.seats_2020.rep.toLocaleString() + ' R</span>';
+}).catch(() => {});
+
+const COLOR_MODES = {
+  margin_2024: {
+    expr: [
+      "case",
+      ["==", ["get", "tot_2024"], 0], "#484f58",
+      ["interpolate", ["linear"], ["get", "margin_2024"],
+        -60, "#7f0000", -30, "#d73027", -10, "#f46d43", -2, "#fdae61",
+        0, "#f7f7f7",
+        2, "#abd9e9", 10, "#74add1", 30, "#2166ac", 60, "#053061"]
+    ],
+    grad: "linear-gradient(90deg,#7f0000,#d73027,#fdae61,#f7f7f7,#abd9e9,#2166ac,#053061)",
+    labels: ["R+60", "R+20", "Even", "D+20", "D+60"]
+  },
+  margin_2020: {
+    expr: [
+      "case",
+      ["==", ["get", "tot_2020"], 0], "#484f58",
+      ["interpolate", ["linear"], ["get", "margin_2020"],
+        -60, "#7f0000", -30, "#d73027", -10, "#f46d43", -2, "#fdae61",
+        0, "#f7f7f7",
+        2, "#abd9e9", 10, "#74add1", 30, "#2166ac", 60, "#053061"]
+    ],
+    grad: "linear-gradient(90deg,#7f0000,#d73027,#fdae61,#f7f7f7,#abd9e9,#2166ac,#053061)",
+    labels: ["R+60", "R+20", "Even", "D+20", "D+60"]
+  },
+  swing_20_24: {
+    expr: [
+      "case",
+      ["any", ["<", ["get", "tot_2024"], 10], ["<", ["get", "tot_2020"], 10]], "#484f58",
+      ["interpolate", ["linear"], ["get", "swing_20_24"],
+        -25, "#99000d", -12, "#ef3b2c", -4, "#fc9272",
+        0, "#f7f7f7",
+        4, "#9ecae1", 12, "#2171b5", 25, "#08306b"]
+    ],
+    grad: "linear-gradient(90deg,#99000d,#ef3b2c,#fc9272,#f7f7f7,#9ecae1,#2171b5,#08306b)",
+    labels: ["R+25", "R+10", "0", "D+10", "D+25"]
+  },
+  pop_dev_pct: {
+    expr: ["interpolate", ["linear"], ["get", "pop_dev_pct"],
+      -10, "#762a83", -5, "#af8dc3", 0, "#d9f0d3", 5, "#7fbf7b", 10, "#1b7837"],
+    grad: "linear-gradient(90deg,#762a83,#af8dc3,#d9f0d3,#7fbf7b,#1b7837)",
+    labels: ["-10%", "-5%", "0%", "+5%", "+10%"]
+  },
+  color_idx: {
+    expr: ["match", ["get", "color_idx"],
+      0, "#8dd3c7", 1, "#ffffb3", 2, "#bebada", 3, "#fb8072",
+      4, "#80b1d3", 5, "#fdb462", 6, "#b3de69", 7, "#fccde5",
+      8, "#d9d9d9", 9, "#bc80bd", 10, "#ccebc5", 11, "#ffed6f", "#cccccc"],
+    grad: "linear-gradient(90deg,#8dd3c7,#ffffb3,#bebada,#fb8072,#80b1d3,#fdb462,#b3de69,#fccde5)",
+    labels: ["12-Color Pastel District Palette", "", ""]
+  }
+};
+
+function updateLegend(mode) {
+  const cfg = COLOR_MODES[mode];
+  document.getElementById("legend-bar").style.background = cfg.grad;
+  document.getElementById("legend-labels").innerHTML = cfg.labels.map(l => "<span>" + l + "</span>").join("");
+}
+updateLegend("margin_2024");
+
+const map = new maplibregl.Map({
+  container: "map",
+  style: "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json",
+  center: [-119.5, 37.2],
+  zoom: 5.6,
+  maxZoom: 15,
+  minZoom: 4
+});
+map.addControl(new maplibregl.NavigationControl(), "top-right");
+
+let hoveredId = null;
+let selectedId = null;
+
+function fmtMargin(m, tot) {
+  if (Number(tot) === 0) return "No votes";
+  if (Math.abs(m) < 0.05) return "EVEN";
+  return m > 0 ? "D+" + m.toFixed(1) : "R+" + Math.abs(m).toFixed(1);
+}
+
+function marginClass(m, tot) {
+  if (Number(tot) === 0) return "muted";
+  return m >= 0 ? "dem" : "rep";
+}
+
+function showInspector(p) {
+  document.getElementById("inspector").classList.add("visible");
+  document.getElementById("insp-title").textContent = "District #" + Number(p.district_id).toLocaleString();
+  document.getElementById("insp-county").textContent = p.county + " County";
+  const devSign = p.pop_dev_pct >= 0 ? "+" : "";
+  document.getElementById("insp-pop").textContent = Number(p.pop20).toLocaleString() + " (" + devSign + Number(p.pop_dev_pct).toFixed(1) + "%)";
+
+  const m24 = Number(p.margin_2024), m20 = Number(p.margin_2020), sw = Number(p.swing_20_24);
+  const t24Raw = Number(p.tot_2024), t20Raw = Number(p.tot_2020);
+
+  const el24 = document.getElementById("insp-m24");
+  el24.textContent = fmtMargin(m24, t24Raw);
+  el24.className = marginClass(m24, t24Raw);
+
+  if (t24Raw === 0) {
+    document.getElementById("bar24-d").style.width = "0%";
+    document.getElementById("bar24-r").style.width = "0%";
+    document.getElementById("insp-v24-d").textContent = "No votes cast";
+    document.getElementById("insp-v24-r").textContent = "";
+  } else {
+    const d24 = Number(p.dem_2024), r24 = Number(p.rep_2024);
+    document.getElementById("bar24-d").style.width = (d24 / t24Raw * 100).toFixed(1) + "%";
+    document.getElementById("bar24-r").style.width = (r24 / t24Raw * 100).toFixed(1) + "%";
+    document.getElementById("insp-v24-d").textContent = "Dem: " + d24.toLocaleString() + " (" + (d24/t24Raw*100).toFixed(1) + "%)";
+    document.getElementById("insp-v24-r").textContent = "Rep: " + r24.toLocaleString() + " (" + (r24/t24Raw*100).toFixed(1) + "%)";
+  }
+
+  const el20 = document.getElementById("insp-m20");
+  el20.textContent = fmtMargin(m20, t20Raw);
+  el20.className = marginClass(m20, t20Raw);
+
+  if (t20Raw === 0) {
+    document.getElementById("bar20-d").style.width = "0%";
+    document.getElementById("bar20-r").style.width = "0%";
+    document.getElementById("insp-v20-d").textContent = "No votes cast";
+    document.getElementById("insp-v20-r").textContent = "";
+  } else {
+    const d20 = Number(p.dem_2020), r20 = Number(p.rep_2020);
+    document.getElementById("bar20-d").style.width = (d20 / t20Raw * 100).toFixed(1) + "%";
+    document.getElementById("bar20-r").style.width = (r20 / t20Raw * 100).toFixed(1) + "%";
+    document.getElementById("insp-v20-d").textContent = "Dem: " + d20.toLocaleString() + " (" + (d20/t20Raw*100).toFixed(1) + "%)";
+    document.getElementById("insp-v20-r").textContent = "Rep: " + r20.toLocaleString() + " (" + (r20/t20Raw*100).toFixed(1) + "%)";
+  }
+
+  const elSw = document.getElementById("insp-swing");
+  if (t24Raw < 10 || t20Raw < 10) {
+    elSw.textContent = "N/A (low/no votes)";
+    elSw.className = "muted";
+  } else {
+    elSw.textContent = (sw >= 0 ? "D+" : "R+") + Math.abs(sw).toFixed(1) + " pts";
+    elSw.className = sw >= 0 ? "dem" : "rep";
+  }
+}
+
+map.on("load", () => {
+  map.addSource("ca_districts", {
+    type: "vector",
+    url: "pmtiles://" + PMTILES_URL,
+    promoteId: { districts: "district_id" }
+  });
+
+  // Insert below first symbol layer so city names remain readable
+  const layers = map.getStyle().layers;
+  let firstSymbolId;
+  for (const l of layers) {
+    if (l.type === "symbol") { firstSymbolId = l.id; break; }
+  }
+
+  map.addLayer({
+    id: "districts-fill",
+    type: "fill",
+    source: "ca_districts",
+    "source-layer": "districts",
+    paint: {
+      "fill-color": COLOR_MODES.margin_2024.expr,
+      "fill-opacity": 0.82
+    }
+  }, firstSymbolId);
+
+  function lineWidthExpr(scale) {
+    return [
+      "interpolate", ["linear"], ["zoom"],
+      4, Number((0.45 * scale).toFixed(2)),
+      7, Number((1.0 * scale).toFixed(2)),
+      10, Number((1.7 * scale).toFixed(2)),
+      13, Number((2.6 * scale).toFixed(2))
+    ];
+  }
+  window._lineWidthExpr = lineWidthExpr;
+
+  map.addLayer({
+    id: "districts-line",
+    type: "line",
+    source: "ca_districts",
+    "source-layer": "districts",
+    paint: {
+      "line-color": "rgba(0, 0, 0, 0.95)",
+      "line-width": lineWidthExpr(1.0)
+    }
+  }, firstSymbolId);
+
+  map.addLayer({
+    id: "districts-selected-fill",
+    type: "fill",
+    source: "ca_districts",
+    "source-layer": "districts",
+    paint: {
+      "fill-color": "#ffeb3b",
+      "fill-opacity": [
+        "case",
+        ["boolean", ["feature-state", "selected"], false], 0.35,
+        ["boolean", ["feature-state", "hover"], false], 0.14,
+        0
+      ]
+    }
+  }, firstSymbolId);
+
+  map.addLayer({
+    id: "districts-selected-casing",
+    type: "line",
+    source: "ca_districts",
+    "source-layer": "districts",
+    paint: {
+      "line-color": "#000000",
+      "line-opacity": [
+        "case",
+        ["boolean", ["feature-state", "selected"], false], 1,
+        0
+      ],
+      "line-width": [
+        "case",
+        ["boolean", ["feature-state", "selected"], false], 5.5,
+        0
+      ]
+    }
+  }, firstSymbolId);
+
+  map.addLayer({
+    id: "districts-highlight-line",
+    type: "line",
+    source: "ca_districts",
+    "source-layer": "districts",
+    paint: {
+      "line-color": [
+        "case",
+        ["boolean", ["feature-state", "selected"], false], "#ffffff",
+        ["boolean", ["feature-state", "hover"], false], "#ffeb3b",
+        "rgba(0, 0, 0, 0)"
+      ],
+      "line-width": [
+        "case",
+        ["boolean", ["feature-state", "selected"], false], 3.0,
+        ["boolean", ["feature-state", "hover"], false], 2.5,
+        0
+      ]
+    }
+  }, firstSymbolId);
+
+  const tooltip = document.getElementById("tooltip");
+
+  function setSelectedDistrict(distId) {
+    if (selectedId !== null) {
+      map.setFeatureState({ source: "ca_districts", sourceLayer: "districts", id: selectedId }, { selected: false });
+    }
+    selectedId = distId;
+    if (selectedId !== null) {
+      map.setFeatureState({ source: "ca_districts", sourceLayer: "districts", id: selectedId }, { selected: true });
+    }
+  }
+  window._setSelectedDistrict = setSelectedDistrict;
+
+  map.on("mousemove", "districts-fill", (e) => {
+    if (!e.features.length) return;
+    map.getCanvas().style.cursor = "pointer";
+    const f = e.features[0];
+    const p = f.properties;
+    const distId = Number(p.district_id);
+    if (hoveredId !== distId) {
+      if (hoveredId !== null) {
+        map.setFeatureState({ source: "ca_districts", sourceLayer: "districts", id: hoveredId }, { hover: false });
+      }
+      hoveredId = distId;
+      map.setFeatureState({ source: "ca_districts", sourceLayer: "districts", id: hoveredId }, { hover: true });
+    }
+
+    const m24 = Number(p.margin_2024), t24 = Number(p.tot_2024);
+    const m20 = Number(p.margin_2020), t20 = Number(p.tot_2020);
+    const cls24 = marginClass(m24, t24);
+    const cls20 = marginClass(m20, t20);
+    tooltip.style.display = "block";
+    tooltip.style.left = (e.originalEvent.clientX + 14) + "px";
+    tooltip.style.top = (e.originalEvent.clientY + 14) + "px";
+    tooltip.innerHTML =
+      '<strong>District #' + distId.toLocaleString() + '</strong> &middot; ' + p.county + '<br/>' +
+      'Pop: ' + Number(p.pop20).toLocaleString() + ' (' + (p.pop_dev_pct >= 0 ? '+' : '') + Number(p.pop_dev_pct).toFixed(1) + '%)<br/>' +
+      '2024: <strong class="' + cls24 + '">' + fmtMargin(m24, t24) + '</strong> &middot; 2020: <span class="' + cls20 + '">' + fmtMargin(m20, t20) + '</span>';
+  });
+
+  map.on("mouseleave", "districts-fill", () => {
+    map.getCanvas().style.cursor = "";
+    tooltip.style.display = "none";
+    if (hoveredId !== null) {
+      map.setFeatureState({ source: "ca_districts", sourceLayer: "districts", id: hoveredId }, { hover: false });
+      hoveredId = null;
+    }
+  });
+
+  map.on("click", "districts-fill", (e) => {
+    if (!e.features.length) return;
+    const f = e.features[0];
+    const distId = Number(f.properties.district_id);
+    setSelectedDistrict(distId);
+    showInspector(f.properties);
+  });
+});
+
+document.getElementById("mode-btns").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-mode]");
+  if (!btn) return;
+  document.querySelectorAll("#mode-btns .btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  const mode = btn.dataset.mode;
+  map.setPaintProperty("districts-fill", "fill-color", COLOR_MODES[mode].expr);
+  updateLegend(mode);
+});
+
+document.getElementById("opacity-slider").addEventListener("input", (e) => {
+  map.setPaintProperty("districts-fill", "fill-opacity", parseFloat(e.target.value));
+});
+
+document.getElementById("border-slider").addEventListener("input", (e) => {
+  const s = parseFloat(e.target.value);
+  if (window._lineWidthExpr) {
+    map.setPaintProperty("districts-line", "line-width", window._lineWidthExpr(s));
+  }
+});
+
+document.getElementById("border-btns").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-bcolor]");
+  if (!btn) return;
+  document.querySelectorAll("#border-btns .btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  map.setPaintProperty("districts-line", "line-color", btn.dataset.bcolor);
+});
+
+document.querySelectorAll(".jump-btns .btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const [lon, lat, z] = btn.dataset.jump.split(",").map(Number);
+    map.flyTo({ center: [lon, lat], zoom: z, duration: 900 });
+  });
+});
+
+function jumpToDistrict() {
+  const val = parseInt(document.getElementById("dist-input").value, 10);
+  if (!val || val < 1 || val > 11046 || !centroids) return;
+  const lon = centroids.lon[val - 1];
+  const lat = centroids.lat[val - 1];
+  if (window._setSelectedDistrict) window._setSelectedDistrict(val);
+  map.flyTo({ center: [lon, lat], zoom: 12.5, duration: 900 });
+}
+document.getElementById("dist-go").addEventListener("click", jumpToDistrict);
+document.getElementById("dist-input").addEventListener("keydown", (e) => { if (e.key === "Enter") jumpToDistrict(); });
+</script>
+</body>
+</html>

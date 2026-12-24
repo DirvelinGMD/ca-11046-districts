@@ -1,0 +1,38 @@
+{
+  "total_districts": 11046,
+  "total_pop20": 39538223,
+  "target_pop": 3579.42,
+  "pop_min": 3001,
+  "pop_p1": 3298,
+  "pop_p5": 3448,
+  "pop_median": 3576,
+  "pop_p95": 3698,
+  "pop_max": 8727,
+  "dev_p95_pct": 5.46,
+  "within_5pct": 94.27,
+  "within_10pct": 98.26,
+  "graph_contiguous": 11046,
+  "tiny_districts_merged": 36,
+  "seats_2024": {
+    "dem": 8477,
+    "rep": 2550,
+    "tie": 12,
+    "no_votes": 7
+  },
+  "seats_2020": {
+    "dem": 9175,
+    "rep": 1858,
+    "tie": 5,
+    "no_votes": 8
+  },
+  "votes_2024": {
+    "dem": 9272818,
+    "rep": 6077283,
+    "tot": 15854597
+  },
+  "votes_2020": {
+    "dem": 11109930,
+    "rep": 6005934,
+    "tot": 17495984
+  }
+}
