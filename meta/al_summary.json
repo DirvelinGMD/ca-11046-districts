@@ -1,0 +1,57 @@
+{
+  "state": "AL",
+  "fips": "01",
+  "name": "Alabama",
+  "bbox": [
+    -88.47323,
+    30.19413,
+    -84.88897,
+    35.00789
+  ],
+  "total_districts": 1404,
+  "total_pop20": 5024279,
+  "target_pop": 3578.55,
+  "pop_min": 3045,
+  "pop_p1": 3332,
+  "pop_p5": 3455,
+  "pop_median": 3573,
+  "pop_p95": 3708,
+  "pop_max": 4723,
+  "dev_p95_pct": 5.04,
+  "within_5pct": 94.87,
+  "within_10pct": 98.93,
+  "graph_contiguous": 1404,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 349,
+    "rep": 1055,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 361,
+    "rep": 1043,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 772402,
+    "rep": 1462532,
+    "tot": 2264955
+  },
+  "votes_2020": {
+    "dem": 849629,
+    "rep": 1441170,
+    "tot": 2323282
+  },
+  "match_2024_dem_pct": 100.0,
+  "match_2024_rep_pct": 99.99,
+  "match_2020_dem_pct": 100.0,
+  "match_2020_rep_pct": 100.0,
+  "pmtiles_bytes": 3644470,
+  "build_seconds": 115.8,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

@@ -1,0 +1,57 @@
+{
+  "state": "IL",
+  "fips": "17",
+  "name": "Illinois",
+  "bbox": [
+    -91.51308,
+    36.97054,
+    -87.49583,
+    42.50834
+  ],
+  "total_districts": 3579,
+  "total_pop20": 12812508,
+  "target_pop": 3579.91,
+  "pop_min": 2876,
+  "pop_p1": 3337,
+  "pop_p5": 3472,
+  "pop_median": 3579,
+  "pop_p95": 3682,
+  "pop_max": 4689,
+  "dev_p95_pct": 4.38,
+  "within_5pct": 95.98,
+  "within_10pct": 99.19,
+  "graph_contiguous": 3579,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 2329,
+    "rep": 1247,
+    "tie": 3,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 2475,
+    "rep": 1100,
+    "tie": 4,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 3061623,
+    "rep": 2448512,
+    "tot": 5621046
+  },
+  "votes_2020": {
+    "dem": 3471886,
+    "rep": 2446892,
+    "tot": 6038835
+  },
+  "match_2024_dem_pct": 99.96,
+  "match_2024_rep_pct": 99.98,
+  "match_2020_dem_pct": 100.0,
+  "match_2020_rep_pct": 100.0,
+  "pmtiles_bytes": 5078629,
+  "build_seconds": 117.9,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

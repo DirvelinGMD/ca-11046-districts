@@ -1,0 +1,57 @@
+{
+  "state": "FL",
+  "fips": "12",
+  "name": "Florida",
+  "bbox": [
+    -87.6349,
+    24.52108,
+    -80.03116,
+    31.00097
+  ],
+  "total_districts": 6017,
+  "total_pop20": 21538187,
+  "target_pop": 3579.56,
+  "pop_min": 1880,
+  "pop_p1": 3084,
+  "pop_p5": 3368,
+  "pop_median": 3575,
+  "pop_p95": 3802,
+  "pop_max": 6979,
+  "dev_p95_pct": 9.94,
+  "within_5pct": 87.32,
+  "within_10pct": 95.01,
+  "graph_contiguous": 6017,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 2012,
+    "rep": 4003,
+    "tie": 2,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 2755,
+    "rep": 3256,
+    "tie": 6,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 4681860,
+    "rep": 6107814,
+    "tot": 10933182
+  },
+  "votes_2020": {
+    "dem": 5294230,
+    "rep": 5665700,
+    "tot": 11061577
+  },
+  "match_2024_dem_pct": 99.97,
+  "match_2024_rep_pct": 99.96,
+  "match_2020_dem_pct": 99.95,
+  "match_2020_rep_pct": 99.95,
+  "pmtiles_bytes": 8492071,
+  "build_seconds": 220.3,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

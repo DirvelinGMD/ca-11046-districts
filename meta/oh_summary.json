@@ -1,0 +1,57 @@
+{
+  "state": "OH",
+  "fips": "39",
+  "name": "Ohio",
+  "bbox": [
+    -84.82031,
+    38.40342,
+    -80.5187,
+    41.97752
+  ],
+  "total_districts": 3296,
+  "total_pop20": 11799448,
+  "target_pop": 3579.93,
+  "pop_min": 1893,
+  "pop_p1": 3349,
+  "pop_p5": 3467,
+  "pop_median": 3577,
+  "pop_p95": 3699,
+  "pop_max": 5017,
+  "dev_p95_pct": 4.56,
+  "within_5pct": 95.66,
+  "within_10pct": 98.82,
+  "graph_contiguous": 3296,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 1223,
+    "rep": 2071,
+    "tie": 2,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 1279,
+    "rep": 2016,
+    "tie": 1,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 2532883,
+    "rep": 3179412,
+    "tot": 5774116
+  },
+  "votes_2020": {
+    "dem": 2678291,
+    "rep": 3154729,
+    "tot": 5921199
+  },
+  "match_2024_dem_pct": 99.97,
+  "match_2024_rep_pct": 99.98,
+  "match_2020_dem_pct": 99.97,
+  "match_2020_rep_pct": 100.0,
+  "pmtiles_bytes": 5317319,
+  "build_seconds": 113.0,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

@@ -1,0 +1,57 @@
+{
+  "state": "IA",
+  "fips": "19",
+  "name": "Iowa",
+  "bbox": [
+    -96.63948,
+    40.37544,
+    -90.14006,
+    43.5012
+  ],
+  "total_districts": 891,
+  "total_pop20": 3190369,
+  "target_pop": 3580.66,
+  "pop_min": 3004,
+  "pop_p1": 3339,
+  "pop_p5": 3437,
+  "pop_median": 3576,
+  "pop_p95": 3755,
+  "pop_max": 4048,
+  "dev_p95_pct": 6.21,
+  "within_5pct": 92.03,
+  "within_10pct": 98.32,
+  "graph_contiguous": 891,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 307,
+    "rep": 582,
+    "tie": 2,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 361,
+    "rep": 529,
+    "tie": 1,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 707266,
+    "rep": 927022,
+    "tot": 1663502
+  },
+  "votes_2020": {
+    "dem": 759068,
+    "rep": 897676,
+    "tot": 1690857
+  },
+  "match_2024_dem_pct": 100.0,
+  "match_2024_rep_pct": 100.0,
+  "match_2020_dem_pct": 100.0,
+  "match_2020_rep_pct": 100.0,
+  "pmtiles_bytes": 2257597,
+  "build_seconds": 52.4,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

@@ -1,0 +1,57 @@
+{
+  "state": "TX",
+  "fips": "48",
+  "name": "Texas",
+  "bbox": [
+    -106.64565,
+    25.83723,
+    -93.50844,
+    36.5007
+  ],
+  "total_districts": 8143,
+  "total_pop20": 29145505,
+  "target_pop": 3579.21,
+  "pop_min": 1984,
+  "pop_p1": 3245,
+  "pop_p5": 3444,
+  "pop_median": 3576,
+  "pop_p95": 3698,
+  "pop_max": 7576,
+  "dev_p95_pct": 5.64,
+  "within_5pct": 93.92,
+  "within_10pct": 97.95,
+  "graph_contiguous": 8143,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 3627,
+    "rep": 4505,
+    "tie": 11,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 4377,
+    "rep": 3764,
+    "tie": 2,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 4830704,
+    "rep": 6390540,
+    "tot": 11394787
+  },
+  "votes_2020": {
+    "dem": 5259336,
+    "rep": 5891183,
+    "tot": 11319019
+  },
+  "match_2024_dem_pct": 99.91,
+  "match_2024_rep_pct": 99.95,
+  "match_2020_dem_pct": 100.0,
+  "match_2020_rep_pct": 100.01,
+  "pmtiles_bytes": 13609985,
+  "build_seconds": 355.0,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

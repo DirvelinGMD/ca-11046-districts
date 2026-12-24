@@ -1,0 +1,57 @@
+{
+  "state": "ME",
+  "fips": "23",
+  "name": "Maine",
+  "bbox": [
+    -71.08393,
+    42.97759,
+    -66.94961,
+    47.45983
+  ],
+  "total_districts": 381,
+  "total_pop20": 1362359,
+  "target_pop": 3575.75,
+  "pop_min": 1873,
+  "pop_p1": 3347,
+  "pop_p5": 3462,
+  "pop_median": 3576,
+  "pop_p95": 3671,
+  "pop_max": 5126,
+  "dev_p95_pct": 4.22,
+  "within_5pct": 96.59,
+  "within_10pct": 98.69,
+  "graph_contiguous": 381,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 201,
+    "rep": 180,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 215,
+    "rep": 166,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 435657,
+    "rep": 377972,
+    "tot": 831379
+  },
+  "votes_2020": {
+    "dem": 430268,
+    "rep": 359597,
+    "tot": 813217
+  },
+  "match_2024_dem_pct": 100.0,
+  "match_2024_rep_pct": 100.0,
+  "match_2020_dem_pct": 99.95,
+  "match_2020_rep_pct": 99.92,
+  "pmtiles_bytes": 1921026,
+  "build_seconds": 53.7,
+  "source_2020": "alarm_block",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

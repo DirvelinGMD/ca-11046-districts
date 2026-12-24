@@ -1,0 +1,57 @@
+{
+  "state": "VA",
+  "fips": "51",
+  "name": "Virginia",
+  "bbox": [
+    -83.67539,
+    36.54085,
+    -75.24212,
+    39.46601
+  ],
+  "total_districts": 2411,
+  "total_pop20": 8631393,
+  "target_pop": 3580.01,
+  "pop_min": 2705,
+  "pop_p1": 3300,
+  "pop_p5": 3447,
+  "pop_median": 3575,
+  "pop_p95": 3716,
+  "pop_max": 7908,
+  "dev_p95_pct": 5.52,
+  "within_5pct": 94.15,
+  "within_10pct": 98.3,
+  "graph_contiguous": 2411,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 1496,
+    "rep": 914,
+    "tie": 1,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 1484,
+    "rep": 925,
+    "tie": 2,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 2335357,
+    "rep": 2075123,
+    "tot": 4504908
+  },
+  "votes_2020": {
+    "dem": 2413396,
+    "rep": 1963002,
+    "tot": 4460941
+  },
+  "match_2024_dem_pct": 100.0,
+  "match_2024_rep_pct": 100.0,
+  "match_2020_dem_pct": 99.99,
+  "match_2020_rep_pct": 100.03,
+  "pmtiles_bytes": 5057963,
+  "build_seconds": 148.4,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

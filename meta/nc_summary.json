@@ -1,0 +1,57 @@
+{
+  "state": "NC",
+  "fips": "37",
+  "name": "North Carolina",
+  "bbox": [
+    -84.32182,
+    33.84121,
+    -75.45995,
+    36.58814
+  ],
+  "total_districts": 2917,
+  "total_pop20": 10439388,
+  "target_pop": 3578.81,
+  "pop_min": 3011,
+  "pop_p1": 3374,
+  "pop_p5": 3475,
+  "pop_median": 3576,
+  "pop_p95": 3687,
+  "pop_max": 4804,
+  "dev_p95_pct": 4.11,
+  "within_5pct": 96.78,
+  "within_10pct": 99.18,
+  "graph_contiguous": 2917,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 1337,
+    "rep": 1579,
+    "tie": 1,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 1353,
+    "rep": 1562,
+    "tie": 2,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 2713716,
+    "rep": 2897246,
+    "tot": 5697418
+  },
+  "votes_2020": {
+    "dem": 2684346,
+    "rep": 2758968,
+    "tot": 5525086
+  },
+  "match_2024_dem_pct": 99.94,
+  "match_2024_rep_pct": 99.96,
+  "match_2020_dem_pct": 100.0,
+  "match_2020_rep_pct": 100.01,
+  "pmtiles_bytes": 5823686,
+  "build_seconds": 169.6,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

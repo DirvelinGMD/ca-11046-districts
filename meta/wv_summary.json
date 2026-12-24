@@ -1,0 +1,57 @@
+{
+  "state": "WV",
+  "fips": "54",
+  "name": "West Virginia",
+  "bbox": [
+    -82.6437,
+    37.20154,
+    -77.71952,
+    40.63803
+  ],
+  "total_districts": 501,
+  "total_pop20": 1793716,
+  "target_pop": 3580.27,
+  "pop_min": 3060,
+  "pop_p1": 3336,
+  "pop_p5": 3476,
+  "pop_median": 3577,
+  "pop_p95": 3681,
+  "pop_max": 4081,
+  "dev_p95_pct": 4.24,
+  "within_5pct": 96.21,
+  "within_10pct": 99.6,
+  "graph_contiguous": 501,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 41,
+    "rep": 458,
+    "tie": 2,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 28,
+    "rep": 473,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 214315,
+    "rep": 533557,
+    "tot": 762382
+  },
+  "votes_2020": {
+    "dem": 235048,
+    "rep": 545158,
+    "tot": 793476
+  },
+  "match_2024_dem_pct": 100.0,
+  "match_2024_rep_pct": 100.0,
+  "match_2020_dem_pct": 99.6,
+  "match_2020_rep_pct": 99.96,
+  "pmtiles_bytes": 1817311,
+  "build_seconds": 63.9,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

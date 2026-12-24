@@ -1,0 +1,57 @@
+{
+  "state": "CT",
+  "fips": "09",
+  "name": "Connecticut",
+  "bbox": [
+    -73.72777,
+    40.98038,
+    -71.78724,
+    42.05051
+  ],
+  "total_districts": 1007,
+  "total_pop20": 3605944,
+  "target_pop": 3580.88,
+  "pop_min": 3205,
+  "pop_p1": 3440,
+  "pop_p5": 3506,
+  "pop_median": 3581,
+  "pop_p95": 3654,
+  "pop_max": 4650,
+  "dev_p95_pct": 2.58,
+  "within_5pct": 99.4,
+  "within_10pct": 99.8,
+  "graph_contiguous": 1007,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 781,
+    "rep": 224,
+    "tie": 2,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 845,
+    "rep": 161,
+    "tie": 1,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 992072,
+    "rep": 736920,
+    "tot": 1758434
+  },
+  "votes_2020": {
+    "dem": 1080768,
+    "rep": 714651,
+    "tot": 1823715
+  },
+  "match_2024_dem_pct": 100.0,
+  "match_2024_rep_pct": 100.0,
+  "match_2020_dem_pct": 100.01,
+  "match_2020_rep_pct": 99.91,
+  "pmtiles_bytes": 1425830,
+  "build_seconds": 23.5,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

@@ -1,0 +1,57 @@
+{
+  "state": "MD",
+  "fips": "24",
+  "name": "Maryland",
+  "bbox": [
+    -79.48765,
+    37.91206,
+    -75.04882,
+    39.72304
+  ],
+  "total_districts": 1726,
+  "total_pop20": 6177224,
+  "target_pop": 3578.92,
+  "pop_min": 3012,
+  "pop_p1": 3320,
+  "pop_p5": 3461,
+  "pop_median": 3576,
+  "pop_p95": 3693,
+  "pop_max": 4577,
+  "dev_p95_pct": 4.94,
+  "within_5pct": 95.31,
+  "within_10pct": 98.44,
+  "graph_contiguous": 1726,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 1273,
+    "rep": 453,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 1290,
+    "rep": 436,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 1902571,
+    "rep": 1035567,
+    "tot": 3015665
+  },
+  "votes_2020": {
+    "dem": 1984733,
+    "rep": 976811,
+    "tot": 3037134
+  },
+  "match_2024_dem_pct": 100.0,
+  "match_2024_rep_pct": 100.0,
+  "match_2020_dem_pct": 99.99,
+  "match_2020_rep_pct": 100.04,
+  "pmtiles_bytes": 2584708,
+  "build_seconds": 58.0,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

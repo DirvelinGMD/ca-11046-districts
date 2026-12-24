@@ -1,0 +1,57 @@
+{
+  "state": "WA",
+  "fips": "53",
+  "name": "Washington",
+  "bbox": [
+    -124.76255,
+    45.54632,
+    -116.91607,
+    49.00244
+  ],
+  "total_districts": 2153,
+  "total_pop20": 7705281,
+  "target_pop": 3578.86,
+  "pop_min": 3126,
+  "pop_p1": 3423,
+  "pop_p5": 3492,
+  "pop_median": 3577,
+  "pop_p95": 3659,
+  "pop_max": 4318,
+  "dev_p95_pct": 3.24,
+  "within_5pct": 98.0,
+  "within_10pct": 99.67,
+  "graph_contiguous": 2153,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 1492,
+    "rep": 661,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 1488,
+    "rep": 665,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 2243754,
+    "rep": 1528871,
+    "tot": 3919963
+  },
+  "votes_2020": {
+    "dem": 2366986,
+    "rep": 1583138,
+    "tot": 4083353
+  },
+  "match_2024_dem_pct": 99.91,
+  "match_2024_rep_pct": 99.87,
+  "match_2020_dem_pct": 99.89,
+  "match_2020_rep_pct": 99.9,
+  "pmtiles_bytes": 4326358,
+  "build_seconds": 93.7,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

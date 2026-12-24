@@ -1,0 +1,56 @@
+{
+  "state": "CA",
+  "fips": "06",
+  "name": "California",
+  "bbox": [
+    -124.41501,
+    32.53433,
+    -114.13136,
+    42.0095
+  ],
+  "total_districts": 11046,
+  "total_pop20": 39538223,
+  "target_pop": 3579.42,
+  "pop_min": 3001,
+  "pop_p1": 3298,
+  "pop_p5": 3448,
+  "pop_median": 3576,
+  "pop_p95": 3698,
+  "pop_max": 8727,
+  "dev_p95_pct": 5.46,
+  "within_5pct": 94.27,
+  "within_10pct": 98.26,
+  "graph_contiguous": 11046,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 8477,
+    "rep": 2550,
+    "tie": 12,
+    "no_votes": 7
+  },
+  "seats_2020": {
+    "dem": 9175,
+    "rep": 1858,
+    "tie": 5,
+    "no_votes": 8
+  },
+  "votes_2024": {
+    "dem": 9272818,
+    "rep": 6077283,
+    "tot": 15854597
+  },
+  "votes_2020": {
+    "dem": 11109930,
+    "rep": 6005934,
+    "tot": 17495984
+  },
+  "match_2024_dem_pct": 99.96,
+  "match_2024_rep_pct": 99.93,
+  "match_2020_dem_pct": 100.0,
+  "match_2020_rep_pct": 100.0,
+  "pmtiles_bytes": 13706555,
+  "build_seconds": 33.1,
+  "source_2020": "ca_swdb_block20",
+  "source_2024": "ca_swdb_srprec"
+}

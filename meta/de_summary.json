@@ -1,0 +1,57 @@
+{
+  "state": "DE",
+  "fips": "10",
+  "name": "Delaware",
+  "bbox": [
+    -75.78902,
+    38.45117,
+    -75.04871,
+    39.83952
+  ],
+  "total_districts": 277,
+  "total_pop20": 989948,
+  "target_pop": 3573.82,
+  "pop_min": 3266,
+  "pop_p1": 3427,
+  "pop_p5": 3472,
+  "pop_median": 3575,
+  "pop_p95": 3670,
+  "pop_max": 3980,
+  "dev_p95_pct": 3.36,
+  "within_5pct": 97.83,
+  "within_10pct": 99.64,
+  "graph_contiguous": 277,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 203,
+    "rep": 74,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 199,
+    "rep": 78,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 288926,
+    "rep": 214266,
+    "tot": 510781
+  },
+  "votes_2020": {
+    "dem": 296270,
+    "rep": 200606,
+    "tot": 504012
+  },
+  "match_2024_dem_pct": 99.71,
+  "match_2024_rep_pct": 99.96,
+  "match_2020_dem_pct": 100.0,
+  "match_2020_rep_pct": 100.0,
+  "pmtiles_bytes": 444419,
+  "build_seconds": 9.6,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

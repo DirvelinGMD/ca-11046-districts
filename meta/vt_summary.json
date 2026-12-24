@@ -1,0 +1,57 @@
+{
+  "state": "VT",
+  "fips": "50",
+  "name": "Vermont",
+  "bbox": [
+    -73.43053,
+    42.72693,
+    -71.46505,
+    45.01666
+  ],
+  "total_districts": 180,
+  "total_pop20": 643077,
+  "target_pop": 3572.65,
+  "pop_min": 3427,
+  "pop_p1": 3453,
+  "pop_p5": 3515,
+  "pop_median": 3572,
+  "pop_p95": 3631,
+  "pop_max": 3864,
+  "dev_p95_pct": 2.12,
+  "within_5pct": 99.44,
+  "within_10pct": 100.0,
+  "graph_contiguous": 180,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 157,
+    "rep": 23,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 168,
+    "rep": 12,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 235782,
+    "rep": 119403,
+    "tot": 366367
+  },
+  "votes_2020": {
+    "dem": 242799,
+    "rep": 112683,
+    "tot": 367388
+  },
+  "match_2024_dem_pct": 100.0,
+  "match_2024_rep_pct": 100.01,
+  "match_2020_dem_pct": 99.99,
+  "match_2020_rep_pct": 99.98,
+  "pmtiles_bytes": 690323,
+  "build_seconds": 21.3,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

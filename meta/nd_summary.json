@@ -1,0 +1,57 @@
+{
+  "state": "ND",
+  "fips": "38",
+  "name": "North Dakota",
+  "bbox": [
+    -104.04901,
+    45.93507,
+    -96.55441,
+    49.00056
+  ],
+  "total_districts": 218,
+  "total_pop20": 779094,
+  "target_pop": 3573.83,
+  "pop_min": 3391,
+  "pop_p1": 3472,
+  "pop_p5": 3516,
+  "pop_median": 3572,
+  "pop_p95": 3640,
+  "pop_max": 3710,
+  "dev_p95_pct": 2.13,
+  "within_5pct": 99.54,
+  "within_10pct": 100.0,
+  "graph_contiguous": 218,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 24,
+    "rep": 194,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 32,
+    "rep": 186,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 112327,
+    "rep": 246501,
+    "tot": 368155
+  },
+  "votes_2020": {
+    "dem": 115072,
+    "rep": 235716,
+    "tot": 362115
+  },
+  "match_2024_dem_pct": 100.0,
+  "match_2024_rep_pct": 100.0,
+  "match_2020_dem_pct": 100.15,
+  "match_2020_rep_pct": 100.05,
+  "pmtiles_bytes": 1224046,
+  "build_seconds": 31.8,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

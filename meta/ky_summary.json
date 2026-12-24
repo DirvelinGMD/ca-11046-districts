@@ -1,0 +1,57 @@
+{
+  "state": "KY",
+  "fips": "21",
+  "name": "Kentucky",
+  "bbox": [
+    -89.56932,
+    36.49726,
+    -81.96479,
+    39.14297
+  ],
+  "total_districts": 1259,
+  "total_pop20": 4505836,
+  "target_pop": 3578.9,
+  "pop_min": 3056,
+  "pop_p1": 3437,
+  "pop_p5": 3504,
+  "pop_median": 3579,
+  "pop_p95": 3659,
+  "pop_max": 4634,
+  "dev_p95_pct": 2.85,
+  "within_5pct": 99.21,
+  "within_10pct": 99.76,
+  "graph_contiguous": 1259,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 271,
+    "rep": 987,
+    "tie": 1,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 239,
+    "rep": 1020,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 704056,
+    "rep": 1337461,
+    "tot": 2074531
+  },
+  "votes_2020": {
+    "dem": 771148,
+    "rep": 1327420,
+    "tot": 2136233
+  },
+  "match_2024_dem_pct": 100.0,
+  "match_2024_rep_pct": 100.0,
+  "match_2020_dem_pct": 99.83,
+  "match_2020_rep_pct": 100.06,
+  "pmtiles_bytes": 3478091,
+  "build_seconds": 118.4,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

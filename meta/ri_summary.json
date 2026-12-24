@@ -1,0 +1,57 @@
+{
+  "state": "RI",
+  "fips": "44",
+  "name": "Rhode Island",
+  "bbox": [
+    -71.89236,
+    41.14655,
+    -71.12055,
+    42.0188
+  ],
+  "total_districts": 307,
+  "total_pop20": 1097379,
+  "target_pop": 3574.52,
+  "pop_min": 3436,
+  "pop_p1": 3468,
+  "pop_p5": 3516,
+  "pop_median": 3575,
+  "pop_p95": 3634,
+  "pop_max": 3762,
+  "dev_p95_pct": 2.28,
+  "within_5pct": 99.67,
+  "within_10pct": 100.0,
+  "graph_contiguous": 307,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 242,
+    "rep": 65,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 262,
+    "rep": 45,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 285157,
+    "rep": 214407,
+    "tot": 510660
+  },
+  "votes_2020": {
+    "dem": 307486,
+    "rep": 199925,
+    "tot": 517760
+  },
+  "match_2024_dem_pct": 100.0,
+  "match_2024_rep_pct": 100.0,
+  "match_2020_dem_pct": 100.42,
+  "match_2020_rep_pct": 100.04,
+  "pmtiles_bytes": 416512,
+  "build_seconds": 12.8,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

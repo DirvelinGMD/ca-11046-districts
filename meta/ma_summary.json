@@ -1,0 +1,57 @@
+{
+  "state": "MA",
+  "fips": "25",
+  "name": "Massachusetts",
+  "bbox": [
+    -73.50821,
+    41.23904,
+    -69.92798,
+    42.88678
+  ],
+  "total_districts": 1964,
+  "total_pop20": 7029917,
+  "target_pop": 3579.39,
+  "pop_min": 3308,
+  "pop_p1": 3455,
+  "pop_p5": 3506,
+  "pop_median": 3579,
+  "pop_p95": 3647,
+  "pop_max": 3942,
+  "dev_p95_pct": 2.55,
+  "within_5pct": 99.49,
+  "within_10pct": 99.95,
+  "graph_contiguous": 1964,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 1683,
+    "rep": 279,
+    "tie": 2,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 1839,
+    "rep": 124,
+    "tie": 1,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 2126522,
+    "rep": 1251304,
+    "tot": 3512897
+  },
+  "votes_2020": {
+    "dem": 2381528,
+    "rep": 1166760,
+    "tot": 3630242
+  },
+  "match_2024_dem_pct": 100.0,
+  "match_2024_rep_pct": 100.0,
+  "match_2020_dem_pct": 99.97,
+  "match_2020_rep_pct": 99.96,
+  "pmtiles_bytes": 2571329,
+  "build_seconds": 49.3,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

@@ -1,0 +1,57 @@
+{
+  "state": "NY",
+  "fips": "36",
+  "name": "New York",
+  "bbox": [
+    -79.76198,
+    40.49604,
+    -71.85615,
+    45.01488
+  ],
+  "total_districts": 5644,
+  "total_pop20": 20201249,
+  "target_pop": 3579.24,
+  "pop_min": 2845,
+  "pop_p1": 3271,
+  "pop_p5": 3417,
+  "pop_median": 3574,
+  "pop_p95": 3765,
+  "pop_max": 5387,
+  "dev_p95_pct": 6.8,
+  "within_5pct": 90.8,
+  "within_10pct": 97.91,
+  "graph_contiguous": 5644,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 3464,
+    "rep": 2177,
+    "tie": 3,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 3941,
+    "rep": 1698,
+    "tie": 5,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 4619562,
+    "rep": 3579513,
+    "tot": 8305012
+  },
+  "votes_2020": {
+    "dem": 5238531,
+    "rep": 3249599,
+    "tot": 8610081
+  },
+  "match_2024_dem_pct": 100.01,
+  "match_2024_rep_pct": 100.02,
+  "match_2020_dem_pct": 99.9,
+  "match_2020_rep_pct": 99.98,
+  "pmtiles_bytes": 7030662,
+  "build_seconds": 130.8,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

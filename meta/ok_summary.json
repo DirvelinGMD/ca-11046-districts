@@ -1,0 +1,57 @@
+{
+  "state": "OK",
+  "fips": "40",
+  "name": "Oklahoma",
+  "bbox": [
+    -103.00241,
+    33.61801,
+    -94.43182,
+    37.00231
+  ],
+  "total_districts": 1106,
+  "total_pop20": 3959353,
+  "target_pop": 3579.89,
+  "pop_min": 2548,
+  "pop_p1": 3319,
+  "pop_p5": 3455,
+  "pop_median": 3580,
+  "pop_p95": 3699,
+  "pop_max": 4537,
+  "dev_p95_pct": 4.86,
+  "within_5pct": 95.39,
+  "within_10pct": 98.28,
+  "graph_contiguous": 1106,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 236,
+    "rep": 869,
+    "tie": 1,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 232,
+    "rep": 874,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 499446,
+    "rep": 1035598,
+    "tot": 1565386
+  },
+  "votes_2020": {
+    "dem": 503903,
+    "rep": 1020331,
+    "tot": 1560779
+  },
+  "match_2024_dem_pct": 99.97,
+  "match_2024_rep_pct": 99.94,
+  "match_2020_dem_pct": 100.0,
+  "match_2020_rep_pct": 100.0,
+  "pmtiles_bytes": 2726228,
+  "build_seconds": 84.9,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

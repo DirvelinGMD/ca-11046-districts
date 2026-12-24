@@ -1,0 +1,57 @@
+{
+  "state": "MO",
+  "fips": "29",
+  "name": "Missouri",
+  "bbox": [
+    -95.77282,
+    35.99569,
+    -89.10447,
+    40.61358
+  ],
+  "total_districts": 1720,
+  "total_pop20": 6154913,
+  "target_pop": 3578.44,
+  "pop_min": 2834,
+  "pop_p1": 3305,
+  "pop_p5": 3469,
+  "pop_median": 3578,
+  "pop_p95": 3693,
+  "pop_max": 4292,
+  "dev_p95_pct": 4.57,
+  "within_5pct": 95.41,
+  "within_10pct": 98.66,
+  "graph_contiguous": 1720,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 558,
+    "rep": 1161,
+    "tie": 1,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 559,
+    "rep": 1161,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 1200591,
+    "rep": 1751940,
+    "tot": 2994866
+  },
+  "votes_2020": {
+    "dem": 1252992,
+    "rep": 1718709,
+    "tot": 3025908
+  },
+  "match_2024_dem_pct": 100.0,
+  "match_2024_rep_pct": 100.0,
+  "match_2020_dem_pct": 100.0,
+  "match_2020_rep_pct": 100.0,
+  "pmtiles_bytes": 4049612,
+  "build_seconds": 131.9,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

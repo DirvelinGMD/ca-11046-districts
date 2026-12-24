@@ -1,0 +1,57 @@
+{
+  "state": "NV",
+  "fips": "32",
+  "name": "Nevada",
+  "bbox": [
+    -120.00647,
+    35.00234,
+    -114.03946,
+    42.00184
+  ],
+  "total_districts": 867,
+  "total_pop20": 3104614,
+  "target_pop": 3580.87,
+  "pop_min": 2278,
+  "pop_p1": 3375,
+  "pop_p5": 3471,
+  "pop_median": 3580,
+  "pop_p95": 3684,
+  "pop_max": 4651,
+  "dev_p95_pct": 4.22,
+  "within_5pct": 96.42,
+  "within_10pct": 99.31,
+  "graph_contiguous": 867,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 496,
+    "rep": 370,
+    "tie": 1,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 568,
+    "rep": 297,
+    "tie": 2,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 704262,
+    "rep": 749771,
+    "tot": 1482430
+  },
+  "votes_2020": {
+    "dem": 703373,
+    "rep": 669942,
+    "tot": 1405351
+  },
+  "match_2024_dem_pct": 99.87,
+  "match_2024_rep_pct": 99.81,
+  "match_2020_dem_pct": 99.98,
+  "match_2020_rep_pct": 100.01,
+  "pmtiles_bytes": 1719673,
+  "build_seconds": 39.5,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

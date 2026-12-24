@@ -1,0 +1,57 @@
+{
+  "state": "ID",
+  "fips": "16",
+  "name": "Idaho",
+  "bbox": [
+    -117.24269,
+    41.98818,
+    -111.04349,
+    49.00085
+  ],
+  "total_districts": 514,
+  "total_pop20": 1839106,
+  "target_pop": 3578.03,
+  "pop_min": 3353,
+  "pop_p1": 3439,
+  "pop_p5": 3515,
+  "pop_median": 3577,
+  "pop_p95": 3643,
+  "pop_max": 3850,
+  "dev_p95_pct": 2.51,
+  "within_5pct": 99.22,
+  "within_10pct": 100.0,
+  "graph_contiguous": 514,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 74,
+    "rep": 440,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 79,
+    "rep": 435,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 274963,
+    "rep": 605237,
+    "tot": 905050
+  },
+  "votes_2020": {
+    "dem": 287098,
+    "rep": 554393,
+    "tot": 868449
+  },
+  "match_2024_dem_pct": 100.0,
+  "match_2024_rep_pct": 100.0,
+  "match_2020_dem_pct": 100.03,
+  "match_2020_rep_pct": 100.05,
+  "pmtiles_bytes": 2320879,
+  "build_seconds": 78.4,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

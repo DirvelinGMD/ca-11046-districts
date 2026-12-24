@@ -1,0 +1,57 @@
+{
+  "state": "WY",
+  "fips": "56",
+  "name": "Wyoming",
+  "bbox": [
+    -111.05456,
+    40.99477,
+    -104.05224,
+    45.00581
+  ],
+  "total_districts": 161,
+  "total_pop20": 576851,
+  "target_pop": 3582.93,
+  "pop_min": 3492,
+  "pop_p1": 3512,
+  "pop_p5": 3528,
+  "pop_median": 3588,
+  "pop_p95": 3623,
+  "pop_max": 3655,
+  "dev_p95_pct": 1.62,
+  "within_5pct": 100.0,
+  "within_10pct": 100.0,
+  "graph_contiguous": 161,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 12,
+    "rep": 149,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 16,
+    "rep": 145,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 69526,
+    "rep": 192638,
+    "tot": 269051
+  },
+  "votes_2020": {
+    "dem": 73491,
+    "rep": 193556,
+    "tot": 276765
+  },
+  "match_2024_dem_pct": 100.0,
+  "match_2024_rep_pct": 100.0,
+  "match_2020_dem_pct": 100.0,
+  "match_2020_rep_pct": 100.0,
+  "pmtiles_bytes": 1491958,
+  "build_seconds": 45.9,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

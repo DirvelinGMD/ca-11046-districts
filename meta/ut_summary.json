@@ -1,0 +1,57 @@
+{
+  "state": "UT",
+  "fips": "49",
+  "name": "Utah",
+  "bbox": [
+    -114.05289,
+    36.99766,
+    -109.04157,
+    42.0017
+  ],
+  "total_districts": 914,
+  "total_pop20": 3271616,
+  "target_pop": 3579.45,
+  "pop_min": 3304,
+  "pop_p1": 3481,
+  "pop_p5": 3520,
+  "pop_median": 3578,
+  "pop_p95": 3636,
+  "pop_max": 4131,
+  "dev_p95_pct": 2.02,
+  "within_5pct": 99.45,
+  "within_10pct": 99.67,
+  "graph_contiguous": 914,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 237,
+    "rep": 675,
+    "tie": 2,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 249,
+    "rep": 664,
+    "tie": 1,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 561829,
+    "rep": 882983,
+    "tot": 1487277
+  },
+  "votes_2020": {
+    "dem": 559598,
+    "rep": 864443,
+    "tot": 1486848
+  },
+  "match_2024_dem_pct": 99.87,
+  "match_2024_rep_pct": 99.91,
+  "match_2020_dem_pct": 99.88,
+  "match_2020_rep_pct": 99.92,
+  "pmtiles_bytes": 2134491,
+  "build_seconds": 57.9,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

@@ -1,0 +1,57 @@
+{
+  "state": "MN",
+  "fips": "27",
+  "name": "Minnesota",
+  "bbox": [
+    -97.23863,
+    43.49936,
+    -89.49164,
+    49.3831
+  ],
+  "total_districts": 1594,
+  "total_pop20": 5706494,
+  "target_pop": 3579.98,
+  "pop_min": 3101,
+  "pop_p1": 3323,
+  "pop_p5": 3459,
+  "pop_median": 3578,
+  "pop_p95": 3712,
+  "pop_max": 4433,
+  "dev_p95_pct": 4.84,
+  "within_5pct": 95.42,
+  "within_10pct": 99.18,
+  "graph_contiguous": 1594,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 882,
+    "rep": 712,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 904,
+    "rep": 690,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 1656960,
+    "rep": 1519034,
+    "tot": 3253902
+  },
+  "votes_2020": {
+    "dem": 1717082,
+    "rep": 1484074,
+    "tot": 3277165
+  },
+  "match_2024_dem_pct": 100.0,
+  "match_2024_rep_pct": 100.0,
+  "match_2020_dem_pct": 100.0,
+  "match_2020_rep_pct": 100.0,
+  "pmtiles_bytes": 4116740,
+  "build_seconds": 107.7,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

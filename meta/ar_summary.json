@@ -1,0 +1,57 @@
+{
+  "state": "AR",
+  "fips": "05",
+  "name": "Arkansas",
+  "bbox": [
+    -94.61786,
+    33.00428,
+    -89.641,
+    36.49975
+  ],
+  "total_districts": 841,
+  "total_pop20": 3011524,
+  "target_pop": 3580.88,
+  "pop_min": 3146,
+  "pop_p1": 3433,
+  "pop_p5": 3510,
+  "pop_median": 3581,
+  "pop_p95": 3641,
+  "pop_max": 5010,
+  "dev_p95_pct": 2.63,
+  "within_5pct": 98.57,
+  "within_10pct": 99.52,
+  "graph_contiguous": 841,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 188,
+    "rep": 651,
+    "tie": 2,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 196,
+    "rep": 644,
+    "tie": 1,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 396891,
+    "rep": 759195,
+    "tot": 1182628
+  },
+  "votes_2020": {
+    "dem": 423954,
+    "rep": 760762,
+    "tot": 1219180
+  },
+  "match_2024_dem_pct": 100.0,
+  "match_2024_rep_pct": 99.99,
+  "match_2020_dem_pct": 100.01,
+  "match_2020_rep_pct": 100.02,
+  "pmtiles_bytes": 2625617,
+  "build_seconds": 93.7,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

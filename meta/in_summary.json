@@ -1,0 +1,57 @@
+{
+  "state": "IN",
+  "fips": "18",
+  "name": "Indiana",
+  "bbox": [
+    -88.09776,
+    37.77298,
+    -84.78569,
+    41.7607
+  ],
+  "total_districts": 1896,
+  "total_pop20": 6785528,
+  "target_pop": 3578.86,
+  "pop_min": 3018,
+  "pop_p1": 3364,
+  "pop_p5": 3468,
+  "pop_median": 3577,
+  "pop_p95": 3687,
+  "pop_max": 5190,
+  "dev_p95_pct": 4.33,
+  "within_5pct": 96.31,
+  "within_10pct": 99.37,
+  "graph_contiguous": 1896,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 567,
+    "rep": 1326,
+    "tie": 3,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 592,
+    "rep": 1300,
+    "tie": 4,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 1163034,
+    "rep": 1720073,
+    "tot": 2939049
+  },
+  "votes_2020": {
+    "dem": 1242494,
+    "rep": 1729839,
+    "tot": 3033208
+  },
+  "match_2024_dem_pct": 99.95,
+  "match_2024_rep_pct": 99.98,
+  "match_2020_dem_pct": 100.0,
+  "match_2020_rep_pct": 100.0,
+  "pmtiles_bytes": 3221756,
+  "build_seconds": 71.0,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

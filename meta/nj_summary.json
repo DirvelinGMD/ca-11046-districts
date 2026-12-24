@@ -1,0 +1,57 @@
+{
+  "state": "NJ",
+  "fips": "34",
+  "name": "New Jersey",
+  "bbox": [
+    -75.55957,
+    38.92851,
+    -73.90268,
+    41.35761
+  ],
+  "total_districts": 2595,
+  "total_pop20": 9288994,
+  "target_pop": 3579.57,
+  "pop_min": 3082,
+  "pop_p1": 3417,
+  "pop_p5": 3494,
+  "pop_median": 3578,
+  "pop_p95": 3657,
+  "pop_max": 5642,
+  "dev_p95_pct": 2.97,
+  "within_5pct": 98.73,
+  "within_10pct": 99.65,
+  "graph_contiguous": 2595,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 1564,
+    "rep": 1027,
+    "tie": 4,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 1917,
+    "rep": 675,
+    "tie": 3,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 2211974,
+    "rep": 1963075,
+    "tot": 4270594
+  },
+  "votes_2020": {
+    "dem": 2607324,
+    "rep": 1882001,
+    "tot": 4561863
+  },
+  "match_2024_dem_pct": 99.61,
+  "match_2024_rep_pct": 99.74,
+  "match_2020_dem_pct": 99.96,
+  "match_2020_rep_pct": 99.93,
+  "pmtiles_bytes": 3270211,
+  "build_seconds": 62.1,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

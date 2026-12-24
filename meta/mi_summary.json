@@ -1,0 +1,57 @@
+{
+  "state": "MI",
+  "fips": "26",
+  "name": "Michigan",
+  "bbox": [
+    -90.41839,
+    41.69612,
+    -82.41835,
+    48.26268
+  ],
+  "total_districts": 2815,
+  "total_pop20": 10077331,
+  "target_pop": 3579.87,
+  "pop_min": 2255,
+  "pop_p1": 3316,
+  "pop_p5": 3465,
+  "pop_median": 3578,
+  "pop_p95": 3696,
+  "pop_max": 5230,
+  "dev_p95_pct": 5.01,
+  "within_5pct": 94.99,
+  "within_10pct": 98.83,
+  "graph_contiguous": 2815,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 1233,
+    "rep": 1582,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 1342,
+    "rep": 1470,
+    "tie": 3,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 2736515,
+    "rep": 2816568,
+    "tot": 5674866
+  },
+  "votes_2020": {
+    "dem": 2801291,
+    "rep": 2646188,
+    "tot": 5532760
+  },
+  "match_2024_dem_pct": 100.0,
+  "match_2024_rep_pct": 100.0,
+  "match_2020_dem_pct": 99.9,
+  "match_2020_rep_pct": 99.86,
+  "pmtiles_bytes": 5131064,
+  "build_seconds": 99.5,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

@@ -1,0 +1,57 @@
+{
+  "state": "KS",
+  "fips": "20",
+  "name": "Kansas",
+  "bbox": [
+    -102.05177,
+    36.99302,
+    -94.58925,
+    40.00317
+  ],
+  "total_districts": 821,
+  "total_pop20": 2937880,
+  "target_pop": 3578.42,
+  "pop_min": 2447,
+  "pop_p1": 3275,
+  "pop_p5": 3437,
+  "pop_median": 3580,
+  "pop_p95": 3723,
+  "pop_max": 4592,
+  "dev_p95_pct": 5.49,
+  "within_5pct": 93.91,
+  "within_10pct": 98.42,
+  "graph_contiguous": 821,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 298,
+    "rep": 522,
+    "tie": 1,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 299,
+    "rep": 521,
+    "tie": 1,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 544968,
+    "rep": 759155,
+    "tot": 1328041
+  },
+  "votes_2020": {
+    "dem": 570306,
+    "rep": 771424,
+    "tot": 1375104
+  },
+  "match_2024_dem_pct": 100.02,
+  "match_2024_rep_pct": 100.05,
+  "match_2020_dem_pct": 102.08,
+  "match_2020_rep_pct": 101.76,
+  "pmtiles_bytes": 1982881,
+  "build_seconds": 56.5,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

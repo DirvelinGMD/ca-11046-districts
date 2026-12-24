@@ -1,0 +1,57 @@
+{
+  "state": "PA",
+  "fips": "42",
+  "name": "Pennsylvania",
+  "bbox": [
+    -80.5195,
+    39.7198,
+    -74.69012,
+    42.26933
+  ],
+  "total_districts": 3633,
+  "total_pop20": 13002700,
+  "target_pop": 3579.05,
+  "pop_min": 2926,
+  "pop_p1": 3334,
+  "pop_p5": 3472,
+  "pop_median": 3578,
+  "pop_p95": 3678,
+  "pop_max": 5568,
+  "dev_p95_pct": 4.17,
+  "within_5pct": 96.26,
+  "within_10pct": 98.95,
+  "graph_contiguous": 3633,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 1679,
+    "rep": 1951,
+    "tie": 3,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 1779,
+    "rep": 1849,
+    "tie": 5,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 3418694,
+    "rep": 3540422,
+    "tot": 7036557
+  },
+  "votes_2020": {
+    "dem": 3458189,
+    "rep": 3377804,
+    "tot": 6923040
+  },
+  "match_2024_dem_pct": 99.87,
+  "match_2024_rep_pct": 99.92,
+  "match_2020_dem_pct": 99.95,
+  "match_2020_rep_pct": 99.99,
+  "pmtiles_bytes": 6072136,
+  "build_seconds": 161.0,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

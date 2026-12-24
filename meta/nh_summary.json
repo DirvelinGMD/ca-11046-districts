@@ -1,0 +1,57 @@
+{
+  "state": "NH",
+  "fips": "33",
+  "name": "New Hampshire",
+  "bbox": [
+    -72.55712,
+    42.69704,
+    -70.61092,
+    45.30578
+  ],
+  "total_districts": 385,
+  "total_pop20": 1377529,
+  "target_pop": 3578.0,
+  "pop_min": 3329,
+  "pop_p1": 3474,
+  "pop_p5": 3513,
+  "pop_median": 3575,
+  "pop_p95": 3649,
+  "pop_max": 3773,
+  "dev_p95_pct": 2.35,
+  "within_5pct": 99.48,
+  "within_10pct": 100.0,
+  "graph_contiguous": 385,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 207,
+    "rep": 177,
+    "tie": 1,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 227,
+    "rep": 158,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 418493,
+    "rep": 395519,
+    "tot": 822121
+  },
+  "votes_2020": {
+    "dem": 424942,
+    "rep": 365668,
+    "tot": 804456
+  },
+  "match_2024_dem_pct": 100.0,
+  "match_2024_rep_pct": 99.99,
+  "match_2020_dem_pct": 100.0,
+  "match_2020_rep_pct": 100.0,
+  "pmtiles_bytes": 923938,
+  "build_seconds": 18.5,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

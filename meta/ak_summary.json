@@ -1,0 +1,57 @@
+{
+  "state": "AK",
+  "fips": "02",
+  "name": "Alaska",
+  "bbox": [
+    -179.14724,
+    51.21543,
+    179.77847,
+    71.39038
+  ],
+  "total_districts": 205,
+  "total_pop20": 733391,
+  "target_pop": 3577.52,
+  "pop_min": 1878,
+  "pop_p1": 3087,
+  "pop_p5": 3472,
+  "pop_median": 3587,
+  "pop_p95": 3715,
+  "pop_max": 4943,
+  "dev_p95_pct": 9.25,
+  "within_5pct": 92.68,
+  "within_10pct": 95.12,
+  "graph_contiguous": 205,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 75,
+    "rep": 128,
+    "tie": 2,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 91,
+    "rep": 114,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 139684,
+    "rep": 184403,
+    "tot": 324118
+  },
+  "votes_2020": {
+    "dem": 153778,
+    "rep": 189951,
+    "tot": 391836
+  },
+  "match_2024_dem_pct": 100.0,
+  "match_2024_rep_pct": 100.0,
+  "match_2020_dem_pct": 100.24,
+  "match_2020_rep_pct": 100.03,
+  "pmtiles_bytes": 11047938,
+  "build_seconds": 100.8,
+  "source_2020": "alarm_vtd",
+  "source_2024": "ak_hd_tonmcg",
+  "partition_version": "ca_compact_v2"
+}

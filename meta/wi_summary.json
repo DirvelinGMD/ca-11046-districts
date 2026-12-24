@@ -1,0 +1,57 @@
+{
+  "state": "WI",
+  "fips": "55",
+  "name": "Wisconsin",
+  "bbox": [
+    -92.88927,
+    42.49191,
+    -86.76399,
+    47.08077
+  ],
+  "total_districts": 1647,
+  "total_pop20": 5893718,
+  "target_pop": 3578.46,
+  "pop_min": 3005,
+  "pop_p1": 3329,
+  "pop_p5": 3462,
+  "pop_median": 3577,
+  "pop_p95": 3698,
+  "pop_max": 5029,
+  "dev_p95_pct": 4.81,
+  "within_5pct": 95.81,
+  "within_10pct": 98.91,
+  "graph_contiguous": 1647,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 721,
+    "rep": 926,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 742,
+    "rep": 903,
+    "tie": 2,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 1668237,
+    "rep": 1697632,
+    "tot": 3415796
+  },
+  "votes_2020": {
+    "dem": 1630038,
+    "rep": 1609639,
+    "tot": 3296251
+  },
+  "match_2024_dem_pct": 100.0,
+  "match_2024_rep_pct": 100.0,
+  "match_2020_dem_pct": 99.96,
+  "match_2020_rep_pct": 99.97,
+  "pmtiles_bytes": 4396734,
+  "build_seconds": 145.5,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

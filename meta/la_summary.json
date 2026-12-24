@@ -1,0 +1,57 @@
+{
+  "state": "LA",
+  "fips": "22",
+  "name": "Louisiana",
+  "bbox": [
+    -94.04335,
+    28.92052,
+    -88.82052,
+    33.01962
+  ],
+  "total_districts": 1301,
+  "total_pop20": 4657757,
+  "target_pop": 3580.14,
+  "pop_min": 3007,
+  "pop_p1": 3342,
+  "pop_p5": 3490,
+  "pop_median": 3580,
+  "pop_p95": 3666,
+  "pop_max": 5293,
+  "dev_p95_pct": 3.88,
+  "within_5pct": 96.85,
+  "within_10pct": 99.08,
+  "graph_contiguous": 1301,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 428,
+    "rep": 873,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 428,
+    "rep": 872,
+    "tie": 1,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 766858,
+    "rep": 1208517,
+    "tot": 2006973
+  },
+  "votes_2020": {
+    "dem": 856161,
+    "rep": 1255893,
+    "tot": 2148316
+  },
+  "match_2024_dem_pct": 100.0,
+  "match_2024_rep_pct": 100.0,
+  "match_2020_dem_pct": 100.01,
+  "match_2020_rep_pct": 100.01,
+  "pmtiles_bytes": 4124461,
+  "build_seconds": 140.6,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

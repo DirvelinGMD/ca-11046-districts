@@ -1,0 +1,57 @@
+{
+  "state": "TN",
+  "fips": "47",
+  "name": "Tennessee",
+  "bbox": [
+    -90.3103,
+    34.98292,
+    -81.6469,
+    36.67826
+  ],
+  "total_districts": 1931,
+  "total_pop20": 6910840,
+  "target_pop": 3578.89,
+  "pop_min": 3015,
+  "pop_p1": 3392,
+  "pop_p5": 3483,
+  "pop_median": 3577,
+  "pop_p95": 3674,
+  "pop_max": 4389,
+  "dev_p95_pct": 3.59,
+  "within_5pct": 97.15,
+  "within_10pct": 99.48,
+  "graph_contiguous": 1931,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 515,
+    "rep": 1416,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 551,
+    "rep": 1380,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 1056251,
+    "rep": 1966899,
+    "tot": 3063937
+  },
+  "votes_2020": {
+    "dem": 1143735,
+    "rep": 1852645,
+    "tot": 3054059
+  },
+  "match_2024_dem_pct": 100.0,
+  "match_2024_rep_pct": 100.0,
+  "match_2020_dem_pct": 100.0,
+  "match_2020_rep_pct": 100.01,
+  "pmtiles_bytes": 4166075,
+  "build_seconds": 140.9,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

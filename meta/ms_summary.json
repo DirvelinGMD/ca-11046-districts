@@ -1,0 +1,57 @@
+{
+  "state": "MS",
+  "fips": "28",
+  "name": "Mississippi",
+  "bbox": [
+    -91.65255,
+    30.1741,
+    -88.09943,
+    34.9961
+  ],
+  "total_districts": 827,
+  "total_pop20": 2961279,
+  "target_pop": 3580.75,
+  "pop_min": 3056,
+  "pop_p1": 3387,
+  "pop_p5": 3498,
+  "pop_median": 3580,
+  "pop_p95": 3655,
+  "pop_max": 4220,
+  "dev_p95_pct": 3.42,
+  "within_5pct": 96.98,
+  "within_10pct": 99.4,
+  "graph_contiguous": 827,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 255,
+    "rep": 572,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 272,
+    "rep": 554,
+    "tie": 1,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 466635,
+    "rep": 747723,
+    "tot": 1227959
+  },
+  "votes_2020": {
+    "dem": 539547,
+    "rep": 756895,
+    "tot": 1315451
+  },
+  "match_2024_dem_pct": 99.99,
+  "match_2024_rep_pct": 100.0,
+  "match_2020_dem_pct": 100.03,
+  "match_2020_rep_pct": 100.02,
+  "pmtiles_bytes": 2415895,
+  "build_seconds": 78.2,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

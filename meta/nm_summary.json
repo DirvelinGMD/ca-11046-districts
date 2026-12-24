@@ -1,0 +1,57 @@
+{
+  "state": "NM",
+  "fips": "35",
+  "name": "New Mexico",
+  "bbox": [
+    -109.05043,
+    31.33216,
+    -103.00204,
+    37.00023
+  ],
+  "total_districts": 592,
+  "total_pop20": 2117522,
+  "target_pop": 3576.9,
+  "pop_min": 3049,
+  "pop_p1": 3467,
+  "pop_p5": 3506,
+  "pop_median": 3579,
+  "pop_p95": 3645,
+  "pop_max": 3796,
+  "dev_p95_pct": 2.31,
+  "within_5pct": 99.32,
+  "within_10pct": 99.83,
+  "graph_contiguous": 592,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 367,
+    "rep": 225,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 388,
+    "rep": 204,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 478806,
+    "rep": 423376,
+    "tot": 923390
+  },
+  "votes_2020": {
+    "dem": 500294,
+    "rep": 400728,
+    "tot": 921416
+  },
+  "match_2024_dem_pct": 100.0,
+  "match_2024_rep_pct": 100.0,
+  "match_2020_dem_pct": 99.74,
+  "match_2020_rep_pct": 99.71,
+  "pmtiles_bytes": 1987581,
+  "build_seconds": 58.0,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

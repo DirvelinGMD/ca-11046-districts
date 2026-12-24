@@ -1,0 +1,57 @@
+{
+  "state": "CO",
+  "fips": "08",
+  "name": "Colorado",
+  "bbox": [
+    -109.0602,
+    36.99245,
+    -102.04152,
+    41.00344
+  ],
+  "total_districts": 1613,
+  "total_pop20": 5773714,
+  "target_pop": 3579.49,
+  "pop_min": 3103,
+  "pop_p1": 3444,
+  "pop_p5": 3512,
+  "pop_median": 3579,
+  "pop_p95": 3651,
+  "pop_max": 4064,
+  "dev_p95_pct": 2.58,
+  "within_5pct": 99.01,
+  "within_10pct": 99.81,
+  "graph_contiguous": 1613,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 1055,
+    "rep": 558,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 1058,
+    "rep": 555,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 1727566,
+    "rep": 1377056,
+    "tot": 3192203
+  },
+  "votes_2020": {
+    "dem": 1804331,
+    "rep": 1364598,
+    "tot": 3256948
+  },
+  "match_2024_dem_pct": 99.97,
+  "match_2024_rep_pct": 99.97,
+  "match_2020_dem_pct": 100.0,
+  "match_2020_rep_pct": 100.0,
+  "pmtiles_bytes": 3294991,
+  "build_seconds": 85.8,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

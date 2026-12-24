@@ -1,0 +1,57 @@
+{
+  "state": "AZ",
+  "fips": "04",
+  "name": "Arizona",
+  "bbox": [
+    -114.8163,
+    31.33234,
+    -109.04517,
+    37.00373
+  ],
+  "total_districts": 1998,
+  "total_pop20": 7151502,
+  "target_pop": 3579.33,
+  "pop_min": 1800,
+  "pop_p1": 3333,
+  "pop_p5": 3471,
+  "pop_median": 3578,
+  "pop_p95": 3687,
+  "pop_max": 5578,
+  "dev_p95_pct": 4.16,
+  "within_5pct": 95.85,
+  "within_10pct": 98.55,
+  "graph_contiguous": 1998,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 938,
+    "rep": 1058,
+    "tie": 2,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 1017,
+    "rep": 978,
+    "tie": 3,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 1582861,
+    "rep": 1770236,
+    "tot": 3389302
+  },
+  "votes_2020": {
+    "dem": 1672136,
+    "rep": 1661642,
+    "tot": 3387258
+  },
+  "match_2024_dem_pct": 100.0,
+  "match_2024_rep_pct": 100.0,
+  "match_2020_dem_pct": 100.0,
+  "match_2020_rep_pct": 100.0,
+  "pmtiles_bytes": 3537871,
+  "build_seconds": 77.1,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

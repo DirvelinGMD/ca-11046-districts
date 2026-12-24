@@ -1,0 +1,57 @@
+{
+  "state": "SD",
+  "fips": "46",
+  "name": "South Dakota",
+  "bbox": [
+    -104.05788,
+    42.48119,
+    -96.43647,
+    45.94538
+  ],
+  "total_districts": 248,
+  "total_pop20": 886667,
+  "target_pop": 3575.27,
+  "pop_min": 3181,
+  "pop_p1": 3305,
+  "pop_p5": 3502,
+  "pop_median": 3576,
+  "pop_p95": 3651,
+  "pop_max": 3888,
+  "dev_p95_pct": 3.19,
+  "within_5pct": 97.18,
+  "within_10pct": 99.19,
+  "graph_contiguous": 248,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 34,
+    "rep": 214,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 33,
+    "rep": 215,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 146746,
+    "rep": 271724,
+    "tot": 428450
+  },
+  "votes_2020": {
+    "dem": 149346,
+    "rep": 260912,
+    "tot": 421316
+  },
+  "match_2024_dem_pct": 99.92,
+  "match_2024_rep_pct": 99.87,
+  "match_2020_dem_pct": 99.25,
+  "match_2020_rep_pct": 99.95,
+  "pmtiles_bytes": 1254540,
+  "build_seconds": 38.5,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

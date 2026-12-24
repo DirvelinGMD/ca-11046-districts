@@ -1,0 +1,57 @@
+{
+  "state": "MT",
+  "fips": "30",
+  "name": "Montana",
+  "bbox": [
+    -116.04915,
+    44.35791,
+    -104.03969,
+    49.00111
+  ],
+  "total_districts": 303,
+  "total_pop20": 1084225,
+  "target_pop": 3578.3,
+  "pop_min": 3177,
+  "pop_p1": 3386,
+  "pop_p5": 3485,
+  "pop_median": 3578,
+  "pop_p95": 3655,
+  "pop_max": 3939,
+  "dev_p95_pct": 3.35,
+  "within_5pct": 97.69,
+  "within_10pct": 99.34,
+  "graph_contiguous": 303,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 81,
+    "rep": 222,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 85,
+    "rep": 218,
+    "tie": 0,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 231900,
+    "rep": 352088,
+    "tot": 602963
+  },
+  "votes_2020": {
+    "dem": 244875,
+    "rep": 343894,
+    "tot": 606143
+  },
+  "match_2024_dem_pct": 100.0,
+  "match_2024_rep_pct": 100.0,
+  "match_2020_dem_pct": 100.04,
+  "match_2020_rep_pct": 100.08,
+  "pmtiles_bytes": 2804623,
+  "build_seconds": 89.2,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

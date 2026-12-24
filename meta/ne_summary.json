@@ -1,0 +1,57 @@
+{
+  "state": "NE",
+  "fips": "31",
+  "name": "Nebraska",
+  "bbox": [
+    -104.05351,
+    39.99993,
+    -95.30942,
+    43.00171
+  ],
+  "total_districts": 548,
+  "total_pop20": 1961504,
+  "target_pop": 3579.39,
+  "pop_min": 3395,
+  "pop_p1": 3488,
+  "pop_p5": 3522,
+  "pop_median": 3580,
+  "pop_p95": 3630,
+  "pop_max": 3816,
+  "dev_p95_pct": 2.0,
+  "within_5pct": 99.64,
+  "within_10pct": 100.0,
+  "graph_contiguous": 548,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 176,
+    "rep": 370,
+    "tie": 2,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 184,
+    "rep": 363,
+    "tie": 1,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 369976,
+    "rep": 564750,
+    "tot": 947635
+  },
+  "votes_2020": {
+    "dem": 374584,
+    "rep": 556843,
+    "tot": 956377
+  },
+  "match_2024_dem_pct": 99.99,
+  "match_2024_rep_pct": 99.99,
+  "match_2020_dem_pct": 100.0,
+  "match_2020_rep_pct": 100.0,
+  "pmtiles_bytes": 1615446,
+  "build_seconds": 39.0,
+  "source_2020": "alarm_vtd",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}

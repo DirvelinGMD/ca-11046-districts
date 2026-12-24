@@ -1,0 +1,57 @@
+{
+  "state": "OR",
+  "fips": "41",
+  "name": "Oregon",
+  "bbox": [
+    -124.60657,
+    41.99208,
+    -116.46357,
+    46.2991
+  ],
+  "total_districts": 1184,
+  "total_pop20": 4237256,
+  "target_pop": 3578.76,
+  "pop_min": 3003,
+  "pop_p1": 3446,
+  "pop_p5": 3510,
+  "pop_median": 3578,
+  "pop_p95": 3648,
+  "pop_max": 4725,
+  "dev_p95_pct": 2.4,
+  "within_5pct": 99.24,
+  "within_10pct": 99.75,
+  "graph_contiguous": 1184,
+  "contiguous_pct": 100.0,
+  "overlap_pct": 0.0,
+  "seats_2024": {
+    "dem": 741,
+    "rep": 442,
+    "tie": 1,
+    "no_votes": 0
+  },
+  "seats_2020": {
+    "dem": 751,
+    "rep": 432,
+    "tie": 1,
+    "no_votes": 0
+  },
+  "votes_2024": {
+    "dem": 1240597,
+    "rep": 919475,
+    "tot": 2243852
+  },
+  "votes_2020": {
+    "dem": 1334672,
+    "rep": 953840,
+    "tot": 2363639
+  },
+  "match_2024_dem_pct": 100.99,
+  "match_2024_rep_pct": 100.96,
+  "match_2020_dem_pct": 99.57,
+  "match_2020_rep_pct": 99.52,
+  "pmtiles_bytes": 3228861,
+  "build_seconds": 107.8,
+  "source_2020": "alarm_block",
+  "source_2024": "nyt_2024",
+  "partition_version": "ca_compact_v2"
+}
