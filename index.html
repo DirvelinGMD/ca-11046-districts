@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>California — 11,046 Equal-Population Districts (2024 &amp; 2020 Pres)</title>
+<title>United States — 92,410 Equal-Population Districts (2024 &amp; 2020 Pres)</title>
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="https://unpkg.com/pmtiles@3.2.0/dist/pmtiles.js"></script>
@@ -12,17 +12,22 @@
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0d1117; color: #e6edf3; overflow: hidden; }
   #map { position: absolute; inset: 0; }
   .panel {
-    position: absolute; top: 12px; left: 12px; width: 325px; max-height: calc(100vh - 24px);
+    position: absolute; top: 12px; left: 12px; width: 335px; max-height: calc(100vh - 24px);
     overflow-y: auto; background: rgba(13, 17, 23, 0.92); backdrop-filter: blur(8px);
     border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 14px;
     box-shadow: 0 8px 30px rgba(0,0,0,0.45); z-index: 10; font-size: 13px;
   }
   .panel h1 { font-size: 16px; font-weight: 700; margin-bottom: 2px; color: #fff; }
   .subtitle { font-size: 11.5px; color: #8b949e; margin-bottom: 10px; }
+  .state-select {
+    width: 100%; background: #161b22; color: #e6edf3; border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 6px; padding: 6px 8px; font-size: 12.5px; margin-bottom: 8px; outline: none; cursor: pointer;
+  }
+  .state-select:focus { border-color: #388bfd; }
   .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
   .stat-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 7px; padding: 7px 8px; }
-  .stat-label { font-size: 10.5px; color: #8b949e; text-transform: uppercase; letter-spacing: 0.4px; }
-  .stat-val { font-size: 13px; font-weight: 700; margin-top: 2px; }
+  .stat-label { font-size: 10px; color: #8b949e; text-transform: uppercase; letter-spacing: 0.4px; }
+  .stat-val { font-size: 12.5px; font-weight: 700; margin-top: 2px; }
   .dem { color: #58a6ff; }
   .rep { color: #ff6b6b; }
   .muted { color: #6e7681; }
@@ -37,13 +42,14 @@
   .btn.active { background: #1f6feb; border-color: #388bfd; color: #fff; font-weight: 600; }
   .btn.full { grid-column: span 2; }
   .jump-btns { display: flex; flex-wrap: wrap; gap: 4px; }
-  .jump-btns .btn { padding: 4px 7px; font-size: 11.5px; flex: 1 0 auto; }
+  .jump-btns .btn { padding: 4px 7px; font-size: 11px; flex: 1 0 auto; }
   .search-row { display: flex; gap: 5px; }
   .search-row input {
     flex: 1; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
     border-radius: 6px; padding: 6px 8px; color: #fff; font-size: 12.5px; outline: none;
   }
   .search-row input:focus { border-color: #388bfd; }
+  .search-hint { font-size: 10.5px; color: #8b949e; margin-top: 3px; min-height: 14px; }
   .slider-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: #8b949e; margin-top: 6px; }
   .slider-row input { flex: 1; }
   .legend { margin-top: 8px; }
@@ -54,9 +60,9 @@
     display: none;
   }
   .inspector.visible { display: block; }
-  .insp-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
-  .insp-title { font-size: 15px; font-weight: 700; color: #fff; }
-  .insp-county { font-size: 12px; color: #8b949e; }
+  .insp-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; gap: 8px; }
+  .insp-title { font-size: 14.5px; font-weight: 700; color: #fff; }
+  .insp-county { font-size: 11.5px; color: #8b949e; text-align: right; }
   .insp-row { display: flex; justify-content: space-between; padding: 3px 0; font-size: 12px; }
   .bar-track { height: 8px; background: #21262d; border-radius: 4px; overflow: hidden; display: flex; margin: 4px 0 6px; }
   .bar-dem { background: #2f81f7; height: 100%; }
@@ -65,7 +71,10 @@
     position: absolute; pointer-events: none; z-index: 20; display: none;
     background: rgba(13, 17, 23, 0.94); border: 1px solid rgba(255,255,255,0.18);
     border-radius: 7px; padding: 7px 10px; font-size: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.45);
-    min-width: 180px;
+    min-width: 190px;
+  }
+  .status-pill {
+    font-size: 10.5px; color: #8b949e; margin-top: 8px; text-align: center;
   }
 </style>
 </head>
@@ -74,17 +83,21 @@
 <div id="tooltip" class="tooltip"></div>
 
 <div class="panel">
-  <h1>California 11,046 Districts</h1>
-  <div class="subtitle">~3,579 pop/district &bull; 2020 Census &bull; 2024 &amp; 2020 Pres</div>
+  <h1 id="panel-title">United States &mdash; 92,410 Districts</h1>
+  <div class="subtitle" id="panel-subtitle">~3,579 pop/district &bull; All 50 States &bull; 2020 Census &bull; 2024 &amp; 2020 Pres</div>
+
+  <select id="state-select" class="state-select" aria-label="Select State">
+    <option value="ALL">All 50 States (92,410 districts)</option>
+  </select>
 
   <div class="summary-grid">
     <div class="stat-card">
-      <div class="stat-label">2024 Pres Seats</div>
-      <div class="stat-val" id="sum-2024"><span class="dem">8,477 D</span> &ndash; <span class="rep">2,550 R</span></div>
+      <div class="stat-label" id="lbl-2024">2024 Pres Seats</div>
+      <div class="stat-val" id="sum-2024"><span class="dem">46,665 D</span> &ndash; <span class="rep">45,681 R</span></div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">2020 Pres Seats</div>
-      <div class="stat-val" id="sum-2020"><span class="dem">9,175 D</span> &ndash; <span class="rep">1,858 R</span></div>
+      <div class="stat-label" id="lbl-2020">2020 Pres Seats</div>
+      <div class="stat-val" id="sum-2020"><span class="dem">50,981 D</span> &ndash; <span class="rep">41,373 R</span></div>
     </div>
   </div>
 
@@ -119,20 +132,28 @@
     </div>
   </div>
 
-  <div class="section-title">Find District (1 &ndash; 11,046)</div>
+  <div class="section-title">Find District</div>
   <div class="search-row">
-    <input type="number" id="dist-input" min="1" max="11046" placeholder="District # (e.g. 5000)" />
+    <input type="text" id="dist-input" placeholder="e.g. TX 1, CA 5804, NY 500" />
     <button class="btn" id="dist-go">Go</button>
   </div>
+  <div class="search-hint" id="search-hint"></div>
 
   <div class="section-title">Quick Jump</div>
   <div class="jump-btns">
-    <button class="btn" data-jump="-119.5,37.2,5.6">Statewide</button>
-    <button class="btn" data-jump="-118.25,34.05,10.5">Los Angeles</button>
-    <button class="btn" data-jump="-122.25,37.75,10.3">SF Bay</button>
-    <button class="btn" data-jump="-117.16,32.78,10.6">San Diego</button>
-    <button class="btn" data-jump="-121.49,38.58,10.8">Sacramento</button>
-    <button class="btn" data-jump="-119.78,36.74,10.5">Fresno</button>
+    <button class="btn" data-jump="-96.5,38.5,3.8">USA</button>
+    <button class="btn" data-jump="-74.00,40.72,10.2">NYC</button>
+    <button class="btn" data-jump="-118.25,34.05,10.3">Los Angeles</button>
+    <button class="btn" data-jump="-87.65,41.88,10.3">Chicago</button>
+    <button class="btn" data-jump="-95.37,29.76,10.2">Houston</button>
+    <button class="btn" data-jump="-112.07,33.45,10.2">Phoenix</button>
+    <button class="btn" data-jump="-80.22,25.78,10.3">Miami</button>
+    <button class="btn" data-jump="-122.33,47.61,10.3">Seattle</button>
+    <button class="btn" data-jump="-84.39,33.75,10.3">Atlanta</button>
+    <button class="btn" data-jump="-96.80,32.78,10.2">Dallas</button>
+    <button class="btn" data-jump="-122.25,37.75,10.2">SF Bay</button>
+    <button class="btn" data-jump="-149.90,61.22,6.2">Alaska</button>
+    <button class="btn" data-jump="-157.86,21.31,8.5">Hawaii</button>
   </div>
 
   <div class="inspector" id="inspector">
@@ -149,21 +170,18 @@
     <div class="insp-row" style="font-size:11px;color:#8b949e"><span id="insp-v20-d"></span><span id="insp-v20-r"></span></div>
     <div class="insp-row" style="margin-top:4px"><span>2020 &rarr; 2024 Swing</span><strong id="insp-swing"></strong></div>
   </div>
+
+  <div class="status-pill" id="status-pill">Zoom in for full block-level district detail</div>
 </div>
 
 <script>
 const protocol = new pmtiles.Protocol();
 maplibregl.addProtocol("pmtiles", protocol.tile);
 
-const PMTILES_URL = new URL("ca_11046_districts.pmtiles", window.location.href).href;
-let centroids = null;
-fetch("district_centroids.json").then(r => r.json()).then(d => { centroids = d; }).catch(() => {});
-fetch("summary.json").then(r => r.json()).then(s => {
-  document.getElementById("sum-2024").innerHTML =
-    '<span class="dem">' + s.seats_2024.dem.toLocaleString() + ' D</span> &ndash; <span class="rep">' + s.seats_2024.rep.toLocaleString() + ' R</span>';
-  document.getElementById("sum-2020").innerHTML =
-    '<span class="dem">' + s.seats_2020.dem.toLocaleString() + ' D</span> &ndash; <span class="rep">' + s.seats_2020.rep.toLocaleString() + ' R</span>';
-}).catch(() => {});
+const BASE_URL = new URL(".", window.location.href).href;
+function assetUrl(rel) {
+  return new URL(rel, BASE_URL).href;
+}
 
 const COLOR_MODES = {
   margin_2024: {
@@ -218,25 +236,84 @@ const COLOR_MODES = {
   }
 };
 
+let currentMode = "margin_2024";
+let currentOpacity = 0.82;
+let currentBorderScale = 1.0;
+let currentBorderColor = "rgba(0, 0, 0, 0.95)";
+
+let usSummary = null;
+const statesByCode = {};
+const loadedStates = new Set();
+const centroidsCache = {};
+let firstSymbolId = undefined;
+let mapLoaded = false;
+
+let hovered = null;   // { st: "CA", id: 123 }
+let selected = null;  // { st: "CA", id: 123 }
+
+function lineWidthExpr(scale) {
+  return [
+    "interpolate", ["linear"], ["zoom"],
+    2, Number((0.15 * scale).toFixed(2)),
+    4, Number((0.40 * scale).toFixed(2)),
+    7, Number((1.0 * scale).toFixed(2)),
+    10, Number((1.7 * scale).toFixed(2)),
+    13, Number((2.6 * scale).toFixed(2))
+  ];
+}
+
 function updateLegend(mode) {
   const cfg = COLOR_MODES[mode];
   document.getElementById("legend-bar").style.background = cfg.grad;
   document.getElementById("legend-labels").innerHTML = cfg.labels.map(l => "<span>" + l + "</span>").join("");
 }
-updateLegend("margin_2024");
+updateLegend(currentMode);
+
+function updateSummaryCards(code) {
+  if (!usSummary) return;
+  if (code === "ALL" || !statesByCode[code]) {
+    document.getElementById("panel-title").textContent = "United States — " + usSummary.total_districts.toLocaleString() + " Districts";
+    document.getElementById("panel-subtitle").textContent = "~3,579 pop/district • All 50 States • 2020 Census • 2024 & 2020 Pres";
+    document.getElementById("sum-2024").innerHTML =
+      '<span class="dem">' + usSummary.seats_2024.dem.toLocaleString() + ' D</span> &ndash; <span class="rep">' + usSummary.seats_2024.rep.toLocaleString() + ' R</span>';
+    document.getElementById("sum-2020").innerHTML =
+      '<span class="dem">' + usSummary.seats_2020.dem.toLocaleString() + ' D</span> &ndash; <span class="rep">' + usSummary.seats_2020.rep.toLocaleString() + ' R</span>';
+  } else {
+    const s = statesByCode[code];
+    document.getElementById("panel-title").textContent = s.name + " — " + s.total_districts.toLocaleString() + " Districts";
+    document.getElementById("panel-subtitle").textContent = "Pop " + s.total_pop20.toLocaleString() + " • ~3,579/district • 2024 & 2020 Pres";
+    document.getElementById("sum-2024").innerHTML =
+      '<span class="dem">' + s.seats_2024.dem.toLocaleString() + ' D</span> &ndash; <span class="rep">' + s.seats_2024.rep.toLocaleString() + ' R</span>';
+    document.getElementById("sum-2020").innerHTML =
+      '<span class="dem">' + s.seats_2020.dem.toLocaleString() + ' D</span> &ndash; <span class="rep">' + s.seats_2020.rep.toLocaleString() + ' R</span>';
+  }
+}
+
+fetch(assetUrl("meta/us_summary.json")).then(r => r.json()).then(data => {
+  usSummary = data;
+  const sel = document.getElementById("state-select");
+  for (const s of data.states) {
+    statesByCode[s.state] = s;
+    const opt = document.createElement("option");
+    opt.value = s.state;
+    opt.textContent = s.name + " (" + s.total_districts.toLocaleString() + ")";
+    sel.appendChild(opt);
+  }
+  updateSummaryCards("ALL");
+  if (mapLoaded) syncVisibleStates();
+}).catch(err => {
+  console.error("Failed to load us_summary.json", err);
+});
 
 const map = new maplibregl.Map({
   container: "map",
   style: "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json",
-  center: [-119.5, 37.2],
-  zoom: 5.6,
+  center: [-96.5, 38.5],
+  zoom: 3.8,
   maxZoom: 15,
-  minZoom: 4
+  minZoom: 2
 });
 map.addControl(new maplibregl.NavigationControl(), "top-right");
-
-let hoveredId = null;
-let selectedId = null;
 
 function fmtMargin(m, tot) {
   if (Number(tot) === 0) return "No votes";
@@ -250,10 +327,12 @@ function marginClass(m, tot) {
 }
 
 function showInspector(p) {
+  const st = p.state || "";
+  const stName = statesByCode[st] ? statesByCode[st].name : st;
   document.getElementById("inspector").classList.add("visible");
-  document.getElementById("insp-title").textContent = "District #" + Number(p.district_id).toLocaleString();
-  document.getElementById("insp-county").textContent = p.county + " County";
-  const devSign = p.pop_dev_pct >= 0 ? "+" : "";
+  document.getElementById("insp-title").textContent = (st ? st + " · " : "") + "District #" + Number(p.district_id).toLocaleString();
+  document.getElementById("insp-county").textContent = (p.county || "") + (stName ? ", " + st : "");
+  const devSign = Number(p.pop_dev_pct) >= 0 ? "+" : "";
   document.getElementById("insp-pop").textContent = Number(p.pop20).toLocaleString() + " (" + devSign + Number(p.pop_dev_pct).toFixed(1) + "%)";
 
   const m24 = Number(p.margin_2024), m20 = Number(p.margin_2020), sw = Number(p.swing_20_24);
@@ -303,58 +382,91 @@ function showInspector(p) {
   }
 }
 
-map.on("load", () => {
-  map.addSource("ca_districts", {
+function setHovered(st, distId) {
+  if (hovered && hovered.st === st && hovered.id === distId) return;
+  if (hovered && loadedStates.has(hovered.st)) {
+    map.setFeatureState({ source: "st-" + hovered.st, sourceLayer: "districts", id: hovered.id }, { hover: false });
+  }
+  hovered = (st && distId !== null) ? { st, id: distId } : null;
+  if (hovered && loadedStates.has(hovered.st)) {
+    map.setFeatureState({ source: "st-" + hovered.st, sourceLayer: "districts", id: hovered.id }, { hover: true });
+  }
+}
+
+function setSelected(st, distId) {
+  if (selected && loadedStates.has(selected.st)) {
+    map.setFeatureState({ source: "st-" + selected.st, sourceLayer: "districts", id: selected.id }, { selected: false });
+  }
+  selected = (st && distId !== null) ? { st, id: distId } : null;
+  if (selected && loadedStates.has(selected.st)) {
+    map.setFeatureState({ source: "st-" + selected.st, sourceLayer: "districts", id: selected.id }, { selected: true });
+  }
+}
+
+const tooltip = document.getElementById("tooltip");
+function showTooltip(e, p) {
+  const st = p.state || "";
+  const distId = Number(p.district_id);
+  const m24 = Number(p.margin_2024), t24 = Number(p.tot_2024);
+  const m20 = Number(p.margin_2020), t20 = Number(p.tot_2020);
+  const cls24 = marginClass(m24, t24);
+  const cls20 = marginClass(m20, t20);
+  tooltip.style.display = "block";
+  tooltip.style.left = (e.originalEvent.clientX + 14) + "px";
+  tooltip.style.top = (e.originalEvent.clientY + 14) + "px";
+  tooltip.innerHTML =
+    '<strong>' + (st ? st + ' &middot; ' : '') + 'District #' + distId.toLocaleString() + '</strong> &middot; ' + (p.county || '') + '<br/>' +
+    'Pop: ' + Number(p.pop20).toLocaleString() + ' (' + (Number(p.pop_dev_pct) >= 0 ? '+' : '') + Number(p.pop_dev_pct).toFixed(1) + '%)<br/>' +
+    '2024: <strong class="' + cls24 + '">' + fmtMargin(m24, t24) + '</strong> &middot; 2020: <span class="' + cls20 + '">' + fmtMargin(m20, t20) + '</span>';
+}
+
+function ensureStateLoaded(code) {
+  if (!mapLoaded || loadedStates.has(code) || !statesByCode[code]) return;
+  loadedStates.add(code);
+  const lower = code.toLowerCase();
+  const srcId = "st-" + code;
+  const fillId = srcId + "-fill";
+  const lineId = srcId + "-line";
+  const selFillId = srcId + "-sel-fill";
+  const selCasingId = srcId + "-sel-casing";
+  const hlLineId = srcId + "-hl-line";
+
+  map.addSource(srcId, {
     type: "vector",
-    url: "pmtiles://" + PMTILES_URL,
+    url: "pmtiles://" + assetUrl("tiles/" + lower + ".pmtiles"),
     promoteId: { districts: "district_id" }
   });
 
-  // Insert below first symbol layer so city names remain readable
-  const layers = map.getStyle().layers;
-  let firstSymbolId;
-  for (const l of layers) {
-    if (l.type === "symbol") { firstSymbolId = l.id; break; }
-  }
-
   map.addLayer({
-    id: "districts-fill",
+    id: fillId,
     type: "fill",
-    source: "ca_districts",
+    source: srcId,
     "source-layer": "districts",
+    minzoom: 6,
     paint: {
-      "fill-color": COLOR_MODES.margin_2024.expr,
-      "fill-opacity": 0.82
+      "fill-color": COLOR_MODES[currentMode].expr,
+      "fill-opacity": currentOpacity
     }
   }, firstSymbolId);
 
-  function lineWidthExpr(scale) {
-    return [
-      "interpolate", ["linear"], ["zoom"],
-      4, Number((0.45 * scale).toFixed(2)),
-      7, Number((1.0 * scale).toFixed(2)),
-      10, Number((1.7 * scale).toFixed(2)),
-      13, Number((2.6 * scale).toFixed(2))
-    ];
-  }
-  window._lineWidthExpr = lineWidthExpr;
-
   map.addLayer({
-    id: "districts-line",
+    id: lineId,
     type: "line",
-    source: "ca_districts",
+    source: srcId,
     "source-layer": "districts",
+    minzoom: 6,
     paint: {
-      "line-color": "rgba(0, 0, 0, 0.95)",
-      "line-width": lineWidthExpr(1.0)
+      "line-color": currentBorderColor,
+      "line-width": lineWidthExpr(currentBorderScale)
     }
   }, firstSymbolId);
 
   map.addLayer({
-    id: "districts-selected-fill",
+    id: selFillId,
     type: "fill",
-    source: "ca_districts",
+    source: srcId,
     "source-layer": "districts",
+    minzoom: 6,
     paint: {
       "fill-color": "#ffeb3b",
       "fill-opacity": [
@@ -367,30 +479,24 @@ map.on("load", () => {
   }, firstSymbolId);
 
   map.addLayer({
-    id: "districts-selected-casing",
+    id: selCasingId,
     type: "line",
-    source: "ca_districts",
+    source: srcId,
     "source-layer": "districts",
+    minzoom: 6,
     paint: {
       "line-color": "#000000",
-      "line-opacity": [
-        "case",
-        ["boolean", ["feature-state", "selected"], false], 1,
-        0
-      ],
-      "line-width": [
-        "case",
-        ["boolean", ["feature-state", "selected"], false], 5.5,
-        0
-      ]
+      "line-opacity": ["case", ["boolean", ["feature-state", "selected"], false], 1, 0],
+      "line-width": ["case", ["boolean", ["feature-state", "selected"], false], 5.5, 0]
     }
   }, firstSymbolId);
 
   map.addLayer({
-    id: "districts-highlight-line",
+    id: hlLineId,
     type: "line",
-    source: "ca_districts",
+    source: srcId,
     "source-layer": "districts",
+    minzoom: 6,
     paint: {
       "line-color": [
         "case",
@@ -407,83 +513,156 @@ map.on("load", () => {
     }
   }, firstSymbolId);
 
-  const tooltip = document.getElementById("tooltip");
-
-  function setSelectedDistrict(distId) {
-    if (selectedId !== null) {
-      map.setFeatureState({ source: "ca_districts", sourceLayer: "districts", id: selectedId }, { selected: false });
-    }
-    selectedId = distId;
-    if (selectedId !== null) {
-      map.setFeatureState({ source: "ca_districts", sourceLayer: "districts", id: selectedId }, { selected: true });
-    }
-  }
-  window._setSelectedDistrict = setSelectedDistrict;
-
-  map.on("mousemove", "districts-fill", (e) => {
+  map.on("mousemove", fillId, (e) => {
     if (!e.features.length) return;
     map.getCanvas().style.cursor = "pointer";
-    const f = e.features[0];
-    const p = f.properties;
-    const distId = Number(p.district_id);
-    if (hoveredId !== distId) {
-      if (hoveredId !== null) {
-        map.setFeatureState({ source: "ca_districts", sourceLayer: "districts", id: hoveredId }, { hover: false });
-      }
-      hoveredId = distId;
-      map.setFeatureState({ source: "ca_districts", sourceLayer: "districts", id: hoveredId }, { hover: true });
-    }
-
-    const m24 = Number(p.margin_2024), t24 = Number(p.tot_2024);
-    const m20 = Number(p.margin_2020), t20 = Number(p.tot_2020);
-    const cls24 = marginClass(m24, t24);
-    const cls20 = marginClass(m20, t20);
-    tooltip.style.display = "block";
-    tooltip.style.left = (e.originalEvent.clientX + 14) + "px";
-    tooltip.style.top = (e.originalEvent.clientY + 14) + "px";
-    tooltip.innerHTML =
-      '<strong>District #' + distId.toLocaleString() + '</strong> &middot; ' + p.county + '<br/>' +
-      'Pop: ' + Number(p.pop20).toLocaleString() + ' (' + (p.pop_dev_pct >= 0 ? '+' : '') + Number(p.pop_dev_pct).toFixed(1) + '%)<br/>' +
-      '2024: <strong class="' + cls24 + '">' + fmtMargin(m24, t24) + '</strong> &middot; 2020: <span class="' + cls20 + '">' + fmtMargin(m20, t20) + '</span>';
+    const p = e.features[0].properties;
+    setHovered(code, Number(p.district_id));
+    showTooltip(e, p);
   });
 
-  map.on("mouseleave", "districts-fill", () => {
+  map.on("mouseleave", fillId, () => {
     map.getCanvas().style.cursor = "";
     tooltip.style.display = "none";
-    if (hoveredId !== null) {
-      map.setFeatureState({ source: "ca_districts", sourceLayer: "districts", id: hoveredId }, { hover: false });
-      hoveredId = null;
-    }
+    if (hovered && hovered.st === code) setHovered(null, null);
   });
 
-  map.on("click", "districts-fill", (e) => {
+  map.on("click", fillId, (e) => {
     if (!e.features.length) return;
-    const f = e.features[0];
-    const distId = Number(f.properties.district_id);
-    setSelectedDistrict(distId);
-    showInspector(f.properties);
+    const p = e.features[0].properties;
+    setSelected(code, Number(p.district_id));
+    showInspector(p);
   });
+
+  if (selected && selected.st === code) {
+    map.setFeatureState({ source: srcId, sourceLayer: "districts", id: selected.id }, { selected: true });
+  }
+}
+
+function bboxIntersects(b, w, s, e, n) {
+  return !(b[2] < w || b[0] > e || b[3] < s || b[1] > n);
+}
+
+function stateIntersectsViewport(st, w, s, e, n) {
+  if (st.state === "AK") {
+    return bboxIntersects([-180, 51.2, -129.9, 71.4], w, s, e, n) ||
+           bboxIntersects([172.0, 51.2, 180, 71.4], w, s, e, n);
+  }
+  return bboxIntersects(st.bbox, w, s, e, n);
+}
+
+function syncVisibleStates() {
+  if (!mapLoaded || !usSummary) return;
+  const z = map.getZoom();
+  const pill = document.getElementById("status-pill");
+  if (z < 5.2) {
+    pill.textContent = "National overview (z" + z.toFixed(1) + ") • Zoom in for full district detail";
+    return;
+  }
+  const b = map.getBounds();
+  const pad = 0.5;
+  const w = b.getWest() - pad, s = b.getSouth() - pad, e = b.getEast() + pad, n = b.getNorth() + pad;
+  let visibleCount = 0;
+  for (const st of usSummary.states) {
+    if (stateIntersectsViewport(st, w, s, e, n)) {
+      ensureStateLoaded(st.state);
+      visibleCount++;
+    }
+  }
+  pill.textContent = z >= 6
+    ? "Full detail (" + visibleCount + " state" + (visibleCount === 1 ? "" : "s") + " in view • z" + z.toFixed(1) + ")"
+    : "Preloading " + visibleCount + " state" + (visibleCount === 1 ? "" : "s") + " (z" + z.toFixed(1) + ")";
+}
+
+map.on("load", () => {
+  mapLoaded = true;
+  const layers = map.getStyle().layers;
+  for (const l of layers) {
+    if (l.type === "symbol") { firstSymbolId = l.id; break; }
+  }
+
+  map.addSource("us_overview", {
+    type: "vector",
+    url: "pmtiles://" + assetUrl("tiles/us_overview.pmtiles")
+  });
+
+  map.addLayer({
+    id: "overview-fill",
+    type: "fill",
+    source: "us_overview",
+    "source-layer": "districts",
+    minzoom: 2,
+    maxzoom: 6,
+    paint: {
+      "fill-color": COLOR_MODES[currentMode].expr,
+      "fill-opacity": currentOpacity
+    }
+  }, firstSymbolId);
+
+  map.addLayer({
+    id: "overview-line",
+    type: "line",
+    source: "us_overview",
+    "source-layer": "districts",
+    minzoom: 2,
+    maxzoom: 6,
+    paint: {
+      "line-color": currentBorderColor,
+      "line-width": lineWidthExpr(currentBorderScale)
+    }
+  }, firstSymbolId);
+
+  map.on("mousemove", "overview-fill", (e) => {
+    if (!e.features.length) return;
+    map.getCanvas().style.cursor = "pointer";
+    showTooltip(e, e.features[0].properties);
+  });
+
+  map.on("mouseleave", "overview-fill", () => {
+    map.getCanvas().style.cursor = "";
+    tooltip.style.display = "none";
+  });
+
+  map.on("click", "overview-fill", (e) => {
+    if (!e.features.length) return;
+    const p = e.features[0].properties;
+    showInspector(p);
+  });
+
+  syncVisibleStates();
 });
+
+map.on("moveend", syncVisibleStates);
+map.on("zoomend", syncVisibleStates);
+
+function applyPaintToAll(prop, val, isLine) {
+  if (!mapLoaded) return;
+  const ovLayer = isLine ? "overview-line" : "overview-fill";
+  if (map.getLayer(ovLayer)) map.setPaintProperty(ovLayer, prop, val);
+  for (const code of loadedStates) {
+    const lid = "st-" + code + (isLine ? "-line" : "-fill");
+    if (map.getLayer(lid)) map.setPaintProperty(lid, prop, val);
+  }
+}
 
 document.getElementById("mode-btns").addEventListener("click", (e) => {
   const btn = e.target.closest("button[data-mode]");
   if (!btn) return;
   document.querySelectorAll("#mode-btns .btn").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
-  const mode = btn.dataset.mode;
-  map.setPaintProperty("districts-fill", "fill-color", COLOR_MODES[mode].expr);
-  updateLegend(mode);
+  currentMode = btn.dataset.mode;
+  applyPaintToAll("fill-color", COLOR_MODES[currentMode].expr, false);
+  updateLegend(currentMode);
 });
 
 document.getElementById("opacity-slider").addEventListener("input", (e) => {
-  map.setPaintProperty("districts-fill", "fill-opacity", parseFloat(e.target.value));
+  currentOpacity = parseFloat(e.target.value);
+  applyPaintToAll("fill-opacity", currentOpacity, false);
 });
 
 document.getElementById("border-slider").addEventListener("input", (e) => {
-  const s = parseFloat(e.target.value);
-  if (window._lineWidthExpr) {
-    map.setPaintProperty("districts-line", "line-width", window._lineWidthExpr(s));
-  }
+  currentBorderScale = parseFloat(e.target.value);
+  applyPaintToAll("line-width", lineWidthExpr(currentBorderScale), true);
 });
 
 document.getElementById("border-btns").addEventListener("click", (e) => {
@@ -491,7 +670,29 @@ document.getElementById("border-btns").addEventListener("click", (e) => {
   if (!btn) return;
   document.querySelectorAll("#border-btns .btn").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
-  map.setPaintProperty("districts-line", "line-color", btn.dataset.bcolor);
+  currentBorderColor = btn.dataset.bcolor;
+  applyPaintToAll("line-color", currentBorderColor, true);
+});
+
+document.getElementById("state-select").addEventListener("change", (e) => {
+  const code = e.target.value;
+  updateSummaryCards(code);
+  if (code === "ALL") {
+    map.flyTo({ center: [-96.5, 38.5], zoom: 3.8, duration: 900 });
+    return;
+  }
+  const s = statesByCode[code];
+  if (!s) return;
+  ensureStateLoaded(code);
+  let bounds;
+  if (code === "AK") {
+    bounds = [[-168.0, 54.0], [-130.0, 71.4]];
+  } else if (code === "HI") {
+    bounds = [[-160.3, 18.9], [-154.8, 22.3]];
+  } else {
+    bounds = [[s.bbox[0], s.bbox[1]], [s.bbox[2], s.bbox[3]]];
+  }
+  map.fitBounds(bounds, { padding: { top: 30, bottom: 30, left: 360, right: 30 }, duration: 900, maxZoom: 9 });
 });
 
 document.querySelectorAll(".jump-btns .btn").forEach(btn => {
@@ -501,14 +702,71 @@ document.querySelectorAll(".jump-btns .btn").forEach(btn => {
   });
 });
 
-function jumpToDistrict() {
-  const val = parseInt(document.getElementById("dist-input").value, 10);
-  if (!val || val < 1 || val > 11046 || !centroids) return;
-  const lon = centroids.lon[val - 1];
-  const lat = centroids.lat[val - 1];
-  if (window._setSelectedDistrict) window._setSelectedDistrict(val);
-  map.flyTo({ center: [lon, lat], zoom: 12.5, duration: 900 });
+async function jumpToDistrict() {
+  const hint = document.getElementById("search-hint");
+  const raw = document.getElementById("dist-input").value.trim().toUpperCase();
+  if (!raw) return;
+
+  let code = null;
+  let num = null;
+  const m = raw.match(/^([A-Z]{2})[\s#\-]*(\d+)$/);
+  if (m) {
+    code = m[1];
+    num = parseInt(m[2], 10);
+  } else if (/^\d+$/.test(raw)) {
+    const sel = document.getElementById("state-select").value;
+    if (sel !== "ALL") {
+      code = sel;
+      num = parseInt(raw, 10);
+    } else {
+      hint.textContent = "Include a 2-letter state code (e.g. TX 1, CA 5804) or pick a state above.";
+      return;
+    }
+  } else {
+    // Allow jumping to a state by 2-letter code or name
+    const byCode = statesByCode[raw];
+    const byName = usSummary && usSummary.states.find(s => s.name.toUpperCase() === raw);
+    const target = byCode || byName;
+    if (target) {
+      document.getElementById("state-select").value = target.state;
+      document.getElementById("state-select").dispatchEvent(new Event("change"));
+      hint.textContent = "";
+      return;
+    }
+    hint.textContent = "Format: STATE # (e.g. TX 1 or CA 5804)";
+    return;
+  }
+
+  const st = statesByCode[code];
+  if (!st) {
+    hint.textContent = "Unknown state code: " + code;
+    return;
+  }
+  if (!num || num < 1 || num > st.total_districts) {
+    hint.textContent = code + " districts are 1–" + st.total_districts.toLocaleString();
+    return;
+  }
+
+  hint.textContent = "Loading " + code + " #" + num + "...";
+  try {
+    if (!centroidsCache[code]) {
+      const resp = await fetch(assetUrl("meta/" + code.toLowerCase() + "_centroids.json"));
+      centroidsCache[code] = await resp.json();
+    }
+    const c = centroidsCache[code];
+    const lon = c.lon[num - 1];
+    const lat = c.lat[num - 1];
+    ensureStateLoaded(code);
+    setSelected(code, num);
+    document.getElementById("state-select").value = code;
+    updateSummaryCards(code);
+    hint.textContent = "";
+    map.flyTo({ center: [lon, lat], zoom: 12.5, duration: 900 });
+  } catch (err) {
+    hint.textContent = "Failed to load " + code + " centroids.";
+  }
 }
+
 document.getElementById("dist-go").addEventListener("click", jumpToDistrict);
 document.getElementById("dist-input").addEventListener("keydown", (e) => { if (e.key === "Enter") jumpToDistrict(); });
 </script>
