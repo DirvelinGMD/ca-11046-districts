@@ -289,7 +289,7 @@ function updateSummaryCards(code) {
   }
 }
 
-fetch(assetUrl("meta/us_summary.json")).then(r => r.json()).then(data => {
+fetch(assetUrl("meta/us_summary.json?v=3")).then(r => r.json()).then(data => {
   usSummary = data;
   const sel = document.getElementById("state-select");
   for (const s of data.states) {
@@ -433,7 +433,7 @@ function ensureStateLoaded(code) {
 
   map.addSource(srcId, {
     type: "vector",
-    url: "pmtiles://" + assetUrl("tiles/" + lower + ".pmtiles"),
+    url: "pmtiles://" + assetUrl("tiles/" + lower + ".pmtiles?v=3"),
     promoteId: { districts: "district_id" }
   });
 
@@ -583,7 +583,7 @@ map.on("load", () => {
 
   map.addSource("us_overview", {
     type: "vector",
-    url: "pmtiles://" + assetUrl("tiles/us_overview.pmtiles")
+    url: "pmtiles://" + assetUrl("tiles/us_overview.pmtiles?v=3")
   });
 
   map.addLayer({
@@ -750,7 +750,7 @@ async function jumpToDistrict() {
   hint.textContent = "Loading " + code + " #" + num + "...";
   try {
     if (!centroidsCache[code]) {
-      const resp = await fetch(assetUrl("meta/" + code.toLowerCase() + "_centroids.json"));
+      const resp = await fetch(assetUrl("meta/" + code.toLowerCase() + "_centroids.json?v=3"));
       centroidsCache[code] = await resp.json();
     }
     const c = centroidsCache[code];
