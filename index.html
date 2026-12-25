@@ -4,6 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>United States — 92,410 Equal-Population Districts (2024 &amp; 2020 Pres)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231f6feb'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://unpkg.com" crossorigin />
+<link rel="preconnect" href="https://basemaps.cartocdn.com" crossorigin />
+<link rel="preload" href="meta/us_summary.json?v=4" as="fetch" crossorigin />
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="https://unpkg.com/pmtiles@3.2.0/dist/pmtiles.js"></script>
@@ -68,7 +72,8 @@
   .bar-dem { background: #2f81f7; height: 100%; }
   .bar-rep { background: #f85149; height: 100%; }
   .tooltip {
-    position: absolute; pointer-events: none; z-index: 20; display: none;
+    position: absolute; left: 0; top: 0; pointer-events: none; z-index: 20; display: none;
+    will-change: transform;
     background: rgba(13, 17, 23, 0.94); border: 1px solid rgba(255,255,255,0.18);
     border-radius: 7px; padding: 7px 10px; font-size: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.45);
     min-width: 190px;
@@ -289,7 +294,7 @@ function updateSummaryCards(code) {
   }
 }
 
-fetch(assetUrl("meta/us_summary.json?v=3")).then(r => r.json()).then(data => {
+fetch(assetUrl("meta/us_summary.json?v=4")).then(r => r.json()).then(data => {
   usSummary = data;
   const sel = document.getElementById("state-select");
   for (const s of data.states) {
@@ -311,7 +316,12 @@ const map = new maplibregl.Map({
   center: [-96.5, 38.5],
   zoom: 3.8,
   maxZoom: 15,
-  minZoom: 2
+  minZoom: 2,
+  fadeDuration: 0,
+  crossSourceCollisions: false,
+  refreshExpiredTiles: false,
+  maxTileCacheSize: 80,
+  renderWorldCopies: false
 });
 map.addControl(new maplibregl.NavigationControl(), "top-right");
 
@@ -426,20 +436,29 @@ function setSelected(st, distId, ovFeat) {
 }
 
 const tooltip = document.getElementById("tooltip");
+let lastTooltipKey = "";
 function showTooltip(e, p) {
   const st = p.state || "";
   const distId = Number(p.district_id);
+  const key = st + ":" + distId;
+  tooltip.style.display = "block";
+  const x = e.originalEvent.clientX + 14;
+  const y = e.originalEvent.clientY + 14;
+  tooltip.style.transform = "translate3d(" + x + "px," + y + "px,0)";
+  if (key === lastTooltipKey) return;
+  lastTooltipKey = key;
   const m24 = Number(p.margin_2024), t24 = Number(p.tot_2024);
   const m20 = Number(p.margin_2020), t20 = Number(p.tot_2020);
   const cls24 = marginClass(m24, t24);
   const cls20 = marginClass(m20, t20);
-  tooltip.style.display = "block";
-  tooltip.style.left = (e.originalEvent.clientX + 14) + "px";
-  tooltip.style.top = (e.originalEvent.clientY + 14) + "px";
   tooltip.innerHTML =
     '<strong>' + (st ? st + ' &middot; ' : '') + 'District #' + distId.toLocaleString() + '</strong> &middot; ' + (p.county || '') + '<br/>' +
     'Pop: ' + Number(p.pop20).toLocaleString() + ' (' + (Number(p.pop_dev_pct) >= 0 ? '+' : '') + Number(p.pop_dev_pct).toFixed(1) + '%)<br/>' +
     '2024: <strong class="' + cls24 + '">' + fmtMargin(m24, t24) + '</strong> &middot; 2020: <span class="' + cls20 + '">' + fmtMargin(m20, t20) + '</span>';
+}
+function hideTooltip() {
+  tooltip.style.display = "none";
+  lastTooltipKey = "";
 }
 
 function ensureStateLoaded(code) {
@@ -455,7 +474,7 @@ function ensureStateLoaded(code) {
 
   map.addSource(srcId, {
     type: "vector",
-    url: "pmtiles://" + assetUrl("tiles/" + lower + ".pmtiles?v=3"),
+    url: "pmtiles://" + assetUrl("tiles/" + lower + ".pmtiles?v=4"),
     promoteId: { districts: "district_id" }
   });
 
@@ -535,26 +554,6 @@ function ensureStateLoaded(code) {
     }
   }, firstSymbolId);
 
-  map.on("mousemove", fillId, (e) => {
-    if (!e.features.length) return;
-    map.getCanvas().style.cursor = "pointer";
-    const p = e.features[0].properties;
-    setHovered(code, Number(p.district_id));
-    showTooltip(e, p);
-  });
-
-  map.on("mouseleave", fillId, () => {
-    map.getCanvas().style.cursor = "";
-    tooltip.style.display = "none";
-    if (hovered && hovered.st === code) setHovered(null, null);
-  });
-
-  map.on("click", fillId, (e) => {
-    if (!e.features.length) return;
-    const p = e.features[0].properties;
-    setSelected(code, Number(p.district_id));
-    showInspector(p);
-  });
 
   if (selected && selected.st === code) {
     map.setFeatureState({ source: srcId, sourceLayer: "districts", id: selected.id }, { selected: true });
@@ -585,15 +584,90 @@ function syncVisibleStates() {
   const pad = 0.5;
   const w = b.getWest() - pad, s = b.getSouth() - pad, e = b.getEast() + pad, n = b.getNorth() + pad;
   let visibleCount = 0;
+  const inView = new Set();
   for (const st of usSummary.states) {
     if (stateIntersectsViewport(st, w, s, e, n)) {
       ensureStateLoaded(st.state);
+      inView.add(st.state);
       visibleCount++;
+    }
+  }
+  const showStates = z >= 6;
+  for (const code of loadedStates) {
+    const vis = showStates && inView.has(code) ? "visible" : "none";
+    for (const suffix of ["-fill", "-line", "-sel-fill", "-sel-casing", "-hl-line"]) {
+      const lid = "st-" + code + suffix;
+      if (map.getLayer(lid) && map.getLayoutProperty(lid, "visibility") !== vis) {
+        map.setLayoutProperty(lid, "visibility", vis);
+      }
     }
   }
   pill.textContent = z >= 6
     ? "Full detail (" + visibleCount + " state" + (visibleCount === 1 ? "" : "s") + " in view • z" + z.toFixed(1) + ")"
     : "Preloading " + visibleCount + " state" + (visibleCount === 1 ? "" : "s") + " (z" + z.toFixed(1) + ")";
+}
+
+
+function activeFillLayers() {
+  const z = map.getZoom();
+  if (z < 6) return map.getLayer("overview-fill") ? ["overview-fill"] : [];
+  const ids = [];
+  for (const code of loadedStates) {
+    const id = "st-" + code + "-fill";
+    if (!map.getLayer(id)) continue;
+    if (map.getLayoutProperty(id, "visibility") === "none") continue;
+    ids.push(id);
+  }
+  return ids;
+}
+
+function clearHover() {
+  map.getCanvas().style.cursor = "";
+  hideTooltip();
+  if (hovered) setHovered(null, null, null);
+}
+
+let pointerRaf = 0;
+let pendingPointer = null;
+function bindPointerHandlers() {
+  const canvas = map.getCanvas();
+  map.on("mousemove", (e) => {
+    pendingPointer = e;
+    if (pointerRaf) return;
+    pointerRaf = requestAnimationFrame(() => {
+      pointerRaf = 0;
+      const ev = pendingPointer;
+      pendingPointer = null;
+      if (!ev) return;
+      const layers = activeFillLayers();
+      if (!layers.length) { clearHover(); return; }
+      const feats = map.queryRenderedFeatures(ev.point, { layers });
+      if (!feats.length) { clearHover(); return; }
+      const feat = feats[0];
+      const p = feat.properties;
+      const st = p.state;
+      const id = Number(p.district_id);
+      canvas.style.cursor = "pointer";
+      if (map.getZoom() < 6) setHovered(st, id, feat);
+      else setHovered(st, id);
+      showTooltip(ev, p);
+    });
+  });
+  canvas.addEventListener("mouseleave", () => {
+    pendingPointer = null;
+    clearHover();
+  });
+  map.on("click", (e) => {
+    const layers = activeFillLayers();
+    if (!layers.length) return;
+    const feats = map.queryRenderedFeatures(e.point, { layers });
+    if (!feats.length) return;
+    const feat = feats[0];
+    const p = feat.properties;
+    if (map.getZoom() < 6) setSelected(p.state, Number(p.district_id), feat);
+    else setSelected(p.state, Number(p.district_id));
+    showInspector(p);
+  });
 }
 
 map.on("load", () => {
@@ -605,7 +679,7 @@ map.on("load", () => {
 
   map.addSource("us_overview", {
     type: "vector",
-    url: "pmtiles://" + assetUrl("tiles/us_overview.pmtiles?v=3")
+    url: "pmtiles://" + assetUrl("tiles/us_overview.pmtiles?v=4")
   });
 
   map.addLayer({
@@ -682,28 +756,7 @@ map.on("load", () => {
     paint: { "line-color": "#ffffff", "line-width": 3.0 }
   }, firstSymbolId);
 
-  map.on("mousemove", "overview-fill", (e) => {
-    if (!e.features.length) return;
-    map.getCanvas().style.cursor = "pointer";
-    const feat = e.features[0];
-    const p = feat.properties;
-    setHovered(p.state, Number(p.district_id), feat);
-    showTooltip(e, p);
-  });
-
-  map.on("mouseleave", "overview-fill", () => {
-    map.getCanvas().style.cursor = "";
-    tooltip.style.display = "none";
-    setHovered(null, null, null);
-  });
-
-  map.on("click", "overview-fill", (e) => {
-    if (!e.features.length) return;
-    const feat = e.features[0];
-    const p = feat.properties;
-    setSelected(p.state, Number(p.district_id), feat);
-    showInspector(p);
-  });
+  bindPointerHandlers();
 
   syncVisibleStates();
 });
@@ -826,7 +879,7 @@ async function jumpToDistrict() {
   hint.textContent = "Loading " + code + " #" + num + "...";
   try {
     if (!centroidsCache[code]) {
-      const resp = await fetch(assetUrl("meta/" + code.toLowerCase() + "_centroids.json?v=3"));
+      const resp = await fetch(assetUrl("meta/" + code.toLowerCase() + "_centroids.json?v=4"));
       centroidsCache[code] = await resp.json();
     }
     const c = centroidsCache[code];
