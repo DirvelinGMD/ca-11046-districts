@@ -382,6 +382,11 @@ function showInspector(p) {
   }
 }
 
+const OV_EMPTY_FILTER = ["==", ["get", "district_id"], -1];
+function ovFilter(item) {
+  return item ? ["all", ["==", ["get", "state"], item.st], ["==", ["get", "district_id"], item.id]] : OV_EMPTY_FILTER;
+}
+
 function setHovered(st, distId) {
   if (hovered && hovered.st === st && hovered.id === distId) return;
   if (hovered && loadedStates.has(hovered.st)) {
@@ -390,6 +395,11 @@ function setHovered(st, distId) {
   hovered = (st && distId !== null) ? { st, id: distId } : null;
   if (hovered && loadedStates.has(hovered.st)) {
     map.setFeatureState({ source: "st-" + hovered.st, sourceLayer: "districts", id: hovered.id }, { hover: true });
+  }
+  if (mapLoaded && map.getLayer("overview-hover-fill")) {
+    const f = ovFilter(hovered);
+    map.setFilter("overview-hover-fill", f);
+    map.setFilter("overview-hover-line", f);
   }
 }
 
@@ -400,6 +410,12 @@ function setSelected(st, distId) {
   selected = (st && distId !== null) ? { st, id: distId } : null;
   if (selected && loadedStates.has(selected.st)) {
     map.setFeatureState({ source: "st-" + selected.st, sourceLayer: "districts", id: selected.id }, { selected: true });
+  }
+  if (mapLoaded && map.getLayer("overview-sel-fill")) {
+    const f = ovFilter(selected);
+    map.setFilter("overview-sel-fill", f);
+    map.setFilter("overview-sel-casing", f);
+    map.setFilter("overview-sel-line", f);
   }
 }
 
@@ -612,20 +628,79 @@ map.on("load", () => {
     }
   }, firstSymbolId);
 
+  map.addLayer({
+    id: "overview-hover-fill",
+    type: "fill",
+    source: "us_overview",
+    "source-layer": "districts",
+    minzoom: 2,
+    maxzoom: 6,
+    filter: OV_EMPTY_FILTER,
+    paint: { "fill-color": "#ffeb3b", "fill-opacity": 0.14 }
+  }, firstSymbolId);
+
+  map.addLayer({
+    id: "overview-sel-fill",
+    type: "fill",
+    source: "us_overview",
+    "source-layer": "districts",
+    minzoom: 2,
+    maxzoom: 6,
+    filter: OV_EMPTY_FILTER,
+    paint: { "fill-color": "#ffeb3b", "fill-opacity": 0.35 }
+  }, firstSymbolId);
+
+  map.addLayer({
+    id: "overview-sel-casing",
+    type: "line",
+    source: "us_overview",
+    "source-layer": "districts",
+    minzoom: 2,
+    maxzoom: 6,
+    filter: OV_EMPTY_FILTER,
+    paint: { "line-color": "#000000", "line-width": 5.5 }
+  }, firstSymbolId);
+
+  map.addLayer({
+    id: "overview-hover-line",
+    type: "line",
+    source: "us_overview",
+    "source-layer": "districts",
+    minzoom: 2,
+    maxzoom: 6,
+    filter: OV_EMPTY_FILTER,
+    paint: { "line-color": "#ffeb3b", "line-width": 2.5 }
+  }, firstSymbolId);
+
+  map.addLayer({
+    id: "overview-sel-line",
+    type: "line",
+    source: "us_overview",
+    "source-layer": "districts",
+    minzoom: 2,
+    maxzoom: 6,
+    filter: OV_EMPTY_FILTER,
+    paint: { "line-color": "#ffffff", "line-width": 3.0 }
+  }, firstSymbolId);
+
   map.on("mousemove", "overview-fill", (e) => {
     if (!e.features.length) return;
     map.getCanvas().style.cursor = "pointer";
-    showTooltip(e, e.features[0].properties);
+    const p = e.features[0].properties;
+    setHovered(p.state, Number(p.district_id));
+    showTooltip(e, p);
   });
 
   map.on("mouseleave", "overview-fill", () => {
     map.getCanvas().style.cursor = "";
     tooltip.style.display = "none";
+    setHovered(null, null);
   });
 
   map.on("click", "overview-fill", (e) => {
     if (!e.features.length) return;
     const p = e.features[0].properties;
+    setSelected(p.state, Number(p.district_id));
     showInspector(p);
   });
 
