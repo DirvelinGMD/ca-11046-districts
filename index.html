@@ -382,12 +382,26 @@ function showInspector(p) {
   }
 }
 
-const OV_EMPTY_FILTER = ["==", ["get", "district_id"], -1];
-function ovFilter(item) {
-  return item ? ["all", ["==", ["get", "state"], item.st], ["==", ["get", "district_id"], item.id]] : OV_EMPTY_FILTER;
+const EMPTY_FC = { type: "FeatureCollection", features: [] };
+let pendingOvHover = undefined;
+let ovHoverRaf = 0;
+function setOvHoverFeature(feat) {
+  pendingOvHover = feat;
+  if (ovHoverRaf) return;
+  ovHoverRaf = requestAnimationFrame(() => {
+    ovHoverRaf = 0;
+    const src = mapLoaded && map.getSource("overview-hover-src");
+    if (!src) return;
+    src.setData(pendingOvHover ? { type: "FeatureCollection", features: [{ type: "Feature", properties: {}, geometry: pendingOvHover.geometry }] } : EMPTY_FC);
+  });
+}
+function setOvSelFeature(feat) {
+  const src = mapLoaded && map.getSource("overview-sel-src");
+  if (!src) return;
+  src.setData(feat ? { type: "FeatureCollection", features: [{ type: "Feature", properties: {}, geometry: feat.geometry }] } : EMPTY_FC);
 }
 
-function setHovered(st, distId) {
+function setHovered(st, distId, ovFeat) {
   if (hovered && hovered.st === st && hovered.id === distId) return;
   if (hovered && loadedStates.has(hovered.st)) {
     map.setFeatureState({ source: "st-" + hovered.st, sourceLayer: "districts", id: hovered.id }, { hover: false });
@@ -396,14 +410,10 @@ function setHovered(st, distId) {
   if (hovered && loadedStates.has(hovered.st)) {
     map.setFeatureState({ source: "st-" + hovered.st, sourceLayer: "districts", id: hovered.id }, { hover: true });
   }
-  if (mapLoaded && map.getLayer("overview-hover-fill")) {
-    const f = ovFilter(hovered);
-    map.setFilter("overview-hover-fill", f);
-    map.setFilter("overview-hover-line", f);
-  }
+  setOvHoverFeature(ovFeat || null);
 }
 
-function setSelected(st, distId) {
+function setSelected(st, distId, ovFeat) {
   if (selected && loadedStates.has(selected.st)) {
     map.setFeatureState({ source: "st-" + selected.st, sourceLayer: "districts", id: selected.id }, { selected: false });
   }
@@ -411,12 +421,8 @@ function setSelected(st, distId) {
   if (selected && loadedStates.has(selected.st)) {
     map.setFeatureState({ source: "st-" + selected.st, sourceLayer: "districts", id: selected.id }, { selected: true });
   }
-  if (mapLoaded && map.getLayer("overview-sel-fill")) {
-    const f = ovFilter(selected);
-    map.setFilter("overview-sel-fill", f);
-    map.setFilter("overview-sel-casing", f);
-    map.setFilter("overview-sel-line", f);
-  }
+  if (ovFeat !== undefined) setOvSelFeature(ovFeat);
+  else if (!selected) setOvSelFeature(null);
 }
 
 const tooltip = document.getElementById("tooltip");
@@ -628,79 +634,74 @@ map.on("load", () => {
     }
   }, firstSymbolId);
 
+  map.addSource("overview-hover-src", { type: "geojson", data: EMPTY_FC });
+  map.addSource("overview-sel-src", { type: "geojson", data: EMPTY_FC });
+
   map.addLayer({
     id: "overview-hover-fill",
     type: "fill",
-    source: "us_overview",
-    "source-layer": "districts",
+    source: "overview-hover-src",
     minzoom: 2,
     maxzoom: 6,
-    filter: OV_EMPTY_FILTER,
     paint: { "fill-color": "#ffeb3b", "fill-opacity": 0.14 }
   }, firstSymbolId);
 
   map.addLayer({
     id: "overview-sel-fill",
     type: "fill",
-    source: "us_overview",
-    "source-layer": "districts",
+    source: "overview-sel-src",
     minzoom: 2,
     maxzoom: 6,
-    filter: OV_EMPTY_FILTER,
     paint: { "fill-color": "#ffeb3b", "fill-opacity": 0.35 }
   }, firstSymbolId);
 
   map.addLayer({
     id: "overview-sel-casing",
     type: "line",
-    source: "us_overview",
-    "source-layer": "districts",
+    source: "overview-sel-src",
     minzoom: 2,
     maxzoom: 6,
-    filter: OV_EMPTY_FILTER,
     paint: { "line-color": "#000000", "line-width": 5.5 }
   }, firstSymbolId);
 
   map.addLayer({
     id: "overview-hover-line",
     type: "line",
-    source: "us_overview",
-    "source-layer": "districts",
+    source: "overview-hover-src",
     minzoom: 2,
     maxzoom: 6,
-    filter: OV_EMPTY_FILTER,
     paint: { "line-color": "#ffeb3b", "line-width": 2.5 }
   }, firstSymbolId);
 
   map.addLayer({
     id: "overview-sel-line",
     type: "line",
-    source: "us_overview",
-    "source-layer": "districts",
+    source: "overview-sel-src",
     minzoom: 2,
     maxzoom: 6,
-    filter: OV_EMPTY_FILTER,
     paint: { "line-color": "#ffffff", "line-width": 3.0 }
   }, firstSymbolId);
 
   map.on("mousemove", "overview-fill", (e) => {
     if (!e.features.length) return;
     map.getCanvas().style.cursor = "pointer";
-    const p = e.features[0].properties;
-    setHovered(p.state, Number(p.district_id));
+    const feat = e.features[0];
+    const p = feat.properties;
+    setHovered(p.state, Number(p.district_id), feat);
     showTooltip(e, p);
   });
 
   map.on("mouseleave", "overview-fill", () => {
     map.getCanvas().style.cursor = "";
     tooltip.style.display = "none";
-    setHovered(null, null);
+    setHovered(null, null, null);
   });
 
   map.on("click", "overview-fill", (e) => {
     if (!e.features.length) return;
-    const p = e.features[0].properties;
-    setSelected(p.state, Number(p.district_id));
+    const feat = e.features[0];
+    const p = feat.properties;
+    setSelected(p.state, Number(p.district_id), feat);
     showInspector(p);
   });
 
